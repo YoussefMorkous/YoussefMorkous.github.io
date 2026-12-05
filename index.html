@@ -180,6 +180,84 @@ body.detail #home{display:none}body.detail #detail{display:block}
 .mf figcaption{font-size:13px;color:var(--mute);padding:6px 2px 0}
 @media (max-width:900px){.media{grid-template-columns:minmax(0,1fr)}.media .figs{order:-1}}
 @media (min-width:901px){.figs:has(.mf:nth-child(3)){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.figs:has(.mf:nth-child(3)) .mf:first-child{grid-column:1/-1}}
+
+/* ===== Phone layout: denser, swipeable, fewer full-width stacks ===== */
+.swipehint,.xtoggle,.rmore,.embedshot{display:none}
+@media (max-width:700px){
+ body{font-size:15.5px;line-height:1.6}
+ .band{padding:36px 18px}
+ h1{font-size:34px;line-height:1.05}h2{font-size:26px}
+ .lede{font-size:16px;line-height:1.6}
+ /* sticky section tabs instead of a hamburger */
+ #menu{display:none!important}
+ header.top .wrap{padding:8px 18px 0;flex-wrap:wrap}
+ header.top .btn.solid{min-height:38px;padding:6px 14px;font-size:14px}
+ nav.links{order:3;width:calc(100% + 36px);margin:6px -18px 0;display:flex!important;flex-direction:row;flex-wrap:nowrap!important;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 14px 8px;-webkit-overflow-scrolling:touch}
+ nav.links::-webkit-scrollbar{display:none}
+ nav.links a{flex:none;padding:7px 13px;font-size:14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink)}
+ html{scroll-padding-top:104px}
+ /* hero */
+ .hero{gap:22px}
+ .cta{gap:8px;margin-top:18px;flex-wrap:nowrap}.cta .btn{flex:1 1 auto;min-height:42px;padding:8px 10px;font-size:13.5px;white-space:nowrap;justify-content:center}
+ .core,.facts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-18px;margin-right:-18px;padding:0 18px}
+ .core::-webkit-scrollbar,.facts::-webkit-scrollbar{display:none}
+ .core span{flex:none}
+ .facts{display:flex;gap:8px;background:none;border:0;border-radius:0;margin-top:18px}
+ .facts div{flex:0 0 auto;min-width:210px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+ .sheet{width:min(56%,210px)}
+ /* horizontal carousels */
+ .swipe{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:-18px;margin-right:-18px;padding:2px 18px 6px;-webkit-overflow-scrolling:touch}
+ .swipe::-webkit-scrollbar{display:none}
+ .swipe>*{flex:0 0 84%;scroll-snap-align:start;min-width:0}
+ .swipehint{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin:-4px 0 10px}
+ .head{margin-bottom:14px}
+ .head .lede{display:none}
+ #cards .card .ph{aspect-ratio:16/10}
+ #cards .card .body{padding:14px 16px 16px;gap:6px}
+ #cards .card h3{font-size:18px}
+ #cards .card .meta,.card .rolel{font-size:13px}
+ #cards .card .tags span{font-size:12px;padding:3px 8px}
+ .skills>div{flex-basis:86%;padding:16px}
+ .skills>div p{font-size:14px!important;margin:6px 0 10px!important}
+ .minorh{margin:22px 0 10px}
+ /* experience: compact rows, details on tap */
+ .xp article{grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0}
+ .xp .when{display:flex;align-items:center;gap:10px;font-size:13px}
+ .xlogo{width:86px;height:34px;padding:5px 8px;margin:0;border-radius:8px}
+ .xp h3{font-size:17px}.xp h3 small{font-size:14px}
+ .xp article ul.dots{display:none}
+ .xp article.open ul.dots{display:block}
+ .xtoggle{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 12px;font:600 13px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;cursor:pointer}
+ .xp article p{margin-top:8px!important;font-size:14px}
+ /* about */
+ #about img{width:120px!important;aspect-ratio:1!important;border-radius:50%!important;margin-bottom:14px!important}
+ /* project pages */
+ .dhead h1{font-size:30px!important}
+ .dhead .lede{font-size:15.5px}
+ .spec dt,.spec dd{padding:8px 10px;font-size:14px}
+ .kpis{gap:14px 12px;margin:20px 0 6px}
+ .kpis b{font-size:24px}
+ .hrow>figure{flex-basis:62%}
+ .hrow figcaption{font-size:12px;padding:7px 10px}
+ .sec{gap:8px;padding:22px 0}
+ .sec h3{font-size:19px}
+ .media{gap:12px}
+ .figs.swipe>.mf{flex-basis:78%}
+ .figs>.mf:only-child{flex-basis:100%}
+ .mf img{max-height:230px}
+ .mf figcaption{font-size:12px;padding-top:4px}
+ .rev{gap:12px}.rev article{padding:14px}
+ .rev h4{font-size:16px}
+ .rev article.clamp .mtext p,.rev article.clamp>p{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+ .rmore{display:inline-block;margin-top:6px;font:600 13px Inter,sans-serif;color:var(--acc);background:none;border:0;padding:0;cursor:pointer}
+ .gal.swipe>*{flex-basis:78%}
+ .rev .swipe{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}
+ .dhead.clamp .lede{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+ .embed{display:none}
+ .embedshot{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+ .embedshot img{display:block;width:100%}
+ ul.dots li{margin-bottom:6px}
+}
 </style>
 </head>
 <body>
@@ -219,7 +297,8 @@ body.detail #home{display:none}body.detail #detail{display:block}
 
 <section class="band alt" id="projects"><div class="wrap">
   <div class="head"><div><p class="label">Selected work</p><h2>Engineering projects</h2></div><p class="lede" style="margin:0">Each one covers the problem, what I did, and how it turned out.</p></div>
-  <div class="grid" id="cards"></div>
+  <p class="swipehint">Swipe to see all projects →</p>
+  <div class="grid swipe" id="cards"></div>
   <h3 class="minorh">Other projects</h3>
   <div class="minor" id="minor"></div>
 </div></section>
@@ -251,7 +330,8 @@ body.detail #home{display:none}body.detail #detail{display:block}
 
 <section class="band alt" id="skills"><div class="wrap">
   <div class="head"><div><p class="label">Toolbox</p><h2>Skills</h2></div></div>
-  <div class="skills">
+  <p class="swipehint">Swipe for more →</p>
+  <div class="skills swipe">
     <div><h3>Mechanical design</h3><p style="margin:10px 0 12px;color:var(--mute);font-size:15px">Gimbal and gear-train design for UBC Rocket, a compliant TPU wing rib tuned with FEA, steering and frames for the e-bike, and a cobot end-effector with bearing fits and rotor balancing.</p><div class="tags"><span>SolidWorks</span><span>Onshape</span><span>Parametric CAD</span><span>GD&amp;T</span><span>FEA</span><span>Modal analysis</span><span>CFD (XFLR5, STAR-CCM+, Flow Sim)</span><span>Gear and bearing design</span><span>Engineering drawings</span><span>DFM / DFA</span></div></div>
     <div><h3>Electrical and controls</h3><p style="margin:10px 0 12px;color:var(--mute);font-size:15px">An ESP32-S3 control board driving six PWM servo channels on split supplies, IMU sensing over I²C, H-bridge motor drive and IR arrays on the line follower, and fault diagnosis on hematology analyzers at Sysmex.</p><div class="tags"><span>ESP32 / Arduino</span><span>C / C++</span><span>Python</span><span>MATLAB</span><span>PLC</span><span>PWM motor and servo control</span><span>Sensor integration (IMU, IR, ultrasonic)</span><span>Power distribution</span><span>Soldering</span><span>Data acquisition</span></div></div>
     <div><h3>Manufacturing and testing</h3><p style="margin:10px 0 12px;color:var(--mute);font-size:15px">Printed and machined parts that fly and get crashed, wind tunnel testing, strain-gauge and accelerometer instrumentation, and image-based shape measurement with OpenCV.</p><div class="tags"><span>FDM (CF-nylon, PETG, TPU)</span><span>SLA resin</span><span>Fusion CAM</span><span>CNC machining</span><span>Lathe</span><span>Waterjet and laser cutting</span><span>Wind tunnel testing</span><span>Strain gauges</span><span>Test fixture design</span><span>OpenCV</span></div></div>
@@ -312,7 +392,7 @@ document.getElementById('cards').innerHTML=P.filter(p=>!p.minor).map(card).join(
 document.getElementById('minor').innerHTML=P.filter(p=>p.minor).map(p=>`<a class="mcard" href="#${p.id}"><img src="images/${esc(p.thumb||p.imgs[0][0])}" alt="" loading="lazy"><div><b>${esc(p.title)}</b><span>${esc(p.org)} · ${esc(p.when)}</span><span>${esc(p.result)}</span></div><i>→</i></a>`).join('');
 const mf=(p,i)=>`<figure class="mf"><img src="images/${esc(p.imgs[i][0])}" alt="${esc(p.imgs[i][1])}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${esc(p.imgs[i][1])}</figcaption></figure>`;
 let flipN=0;
-const side=(p,html,ix)=>(ix=(ix||[]).filter(i=>p.imgs[i]),ix.length)?`<div class="media${(flipN++%2)?' flip':''}"><div class="mtext">${html}</div><div class="figs">${ix.map(i=>mf(p,i)).join('')}</div></div>`:html;
+const side=(p,html,ix)=>(ix=(ix||[]).filter(i=>p.imgs[i]),ix.length)?`<div class="media${(flipN++%2)?' flip':''}"><div class="mtext">${html}</div><div class="figs swipe">${ix.map(i=>mf(p,i)).join('')}</div></div>`:html;
 const rows=(p,arr,pl)=>`<div class="rev">${arr.map((r,k)=>`<article>${side(p,`<h4><em>${esc(r[0])}</em>${esc(r[1])}</h4><p style="margin:0">${esc(r[2])}</p>`,pl&&pl[k])}</article>`).join('')}</div>`;
 const sec=(h,b)=>b?`<div class="sec"><h3>${h}</h3><div>${b}</div></div>`:'';
 function detail(p){
@@ -321,22 +401,27 @@ function detail(p){
  <div class="dhead"><div><p class="label">${esc(p.org)}</p><h1 style="font-size:clamp(34px,5vw,52px)">${esc(p.title)}</h1><p class="lede" style="margin-top:16px">${esc(p.summary)}</p></div>
  <dl class="spec"><div><dt>Role</dt><dd>${esc(p.role)}</dd></div><div><dt>Dates</dt><dd>${esc(p.when)}</dd></div><div><dt>Tools</dt><dd>${esc(p.tags.join(', '))}</dd></div><div><dt>Result</dt><dd><b>${esc(p.result)}</b></dd></div></dl></div>
  ${p.kpis.length?`<div class="kpis">${p.kpis.map(k=>`<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}</div>`:''}
- <div style="margin:22px 0 8px">${p.heroRow?`<div class="hrow">${p.heroRow.map(h=>`<figure><img src="images/${esc(p.imgs[h[0]][0])}" alt="${esc(p.imgs[h[0]][1])}" loading="lazy"><figcaption><b>${esc(h[1])}</b> ${esc(h[2])}</figcaption></figure>`).join('')}</div>`:fig(p,0)}</div>
+ <div style="margin:22px 0 8px">${p.heroRow?`<div class="hrow swipe">${p.heroRow.map(h=>`<figure><img src="images/${esc(p.imgs[h[0]][0])}" alt="${esc(p.imgs[h[0]][1])}" loading="lazy"><figcaption><b>${esc(h[1])}</b> ${esc(h[2])}</figcaption></figure>`).join('')}</div>`:fig(p,0)}</div>
  ${(()=>{const pl=p.place||{};const used=new Set([0,...Object.values(pl).flat(2)]);const rest=p.imgs.map((_,k)=>k).filter(k=>!used.has(k));return `
  ${sec('The problem',side(p,`<p>${esc(p.problem)}</p>`,pl.problem))}
  ${p.work?sec('My contributions',rows(p,p.work,pl.work)):sec('My role',side(p,list(p.mine),pl.mine))}
  ${sec(p.revTitle||(p.id==='ulysses'?'Revision history':'Process'),p.revs.length?rows(p,p.revs,pl.rev):'')}
- ${p.embed?sec(esc(p.embed.title),`<p style="margin:0 0 14px">${esc(p.embed.text)}</p><div class="embed"><iframe src="${esc(p.embed.src)}" title="${esc(p.embed.title)}" loading="lazy"></iframe></div><p style="margin-top:10px;font-size:14px"><a href="${esc(p.embed.src)}" target="_blank" rel="noopener">Open it full screen ↗</a></p>`):''}
+ ${p.embed?sec(esc(p.embed.title),`<p style="margin:0 0 14px">${esc(p.embed.text)}</p><a class="embedshot" href="${esc(p.embed.src)}" target="_blank" rel="noopener"><img src="images/ulysses-leglab.jpg" alt="Landing Leg Lab screenshot" loading="lazy"></a><div class="embed"><iframe src="${esc(p.embed.src)}" title="${esc(p.embed.title)}" loading="lazy"></iframe></div><p style="margin-top:10px;font-size:14px"><a href="${esc(p.embed.src)}" target="_blank" rel="noopener">Open it full screen ↗</a></p>`):''}
  ${sec('Results',p.results.length?side(p,list(p.results),pl.results):'')}
  ${sec('Lessons and next steps',p.next.length?side(p,list(p.next),pl.next):'')}
  ${sec('Links',p.links.length?list([]).replace('</ul>',p.links.map(l=>`<li><a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a></li>`).join('')+'</ul>'):'')}
  ${p.video?sec('Video',`<video controls preload="metadata" playsinline poster="images/${esc(p.imgs[0][0])}" style="width:100%;border-radius:10px;background:#000"><source src="images/${esc(p.video)}" type="video/mp4"></video><p style="margin-top:8px;color:var(--mute);font-size:14px">Our final presentation video: CAD walkthrough of each subsystem, then the prototype running.</p>`):''}
- ${sec('More photos',rest.length?`<div class="gal">${rest.map(k=>mf(p,k)).join('')}</div>`:'')}`})()}
+ ${sec('More photos',rest.length?`<div class="gal swipe">${rest.map(k=>mf(p,k)).join('')}</div>`:'')}`})()}
  <div class="pager"><a class="back" href="#${prev.id}">← ${esc(prev.title)}</a><a class="back" href="#${next.id}">${esc(next.title)} →</a></div>`;
 }
+function enhance(){
+ {const d=document.querySelector('.dhead'),t=d&&d.querySelector('.lede');if(t&&t.textContent.length>320){d.classList.add('clamp');const b=document.createElement('button');b.className='rmore';b.type='button';b.textContent='Read more';b.onclick=()=>{const o=d.classList.toggle('clamp');b.textContent=o?'Read more':'Show less'};t.after(b)}}
+ document.querySelectorAll('.rev article').forEach(a=>{const t=a.querySelector('.mtext p')||a.querySelector('p');if(!t||t.textContent.length<380||a.querySelector('.rmore'))return;a.classList.add('clamp');const b=document.createElement('button');b.className='rmore';b.type='button';b.textContent='Read more';b.onclick=()=>{const o=a.classList.toggle('clamp');b.textContent=o?'Read more':'Show less'};t.after(b)});
+}
+document.querySelectorAll('.xp article').forEach(a=>{const ul=a.querySelector('ul.dots');if(!ul)return;const b=document.createElement('button');b.className='xtoggle';b.type='button';b.textContent='What I did ▾';b.onclick=()=>{const o=a.classList.toggle('open');b.textContent=o?'Hide details ▴':'What I did ▾'};ul.before(b)});
 function route(){
  const h=location.hash.slice(1),p=P.find(x=>x.id===h);
- if(p){detail(p);document.body.classList.add('detail');window.scrollTo(0,0)}
+ if(p){detail(p);enhance();document.body.classList.add('detail');window.scrollTo(0,0)}
  else{const was=document.body.classList.contains('detail');document.body.classList.remove('detail');if(was&&h){const el=document.getElementById(h);if(el)el.scrollIntoView()}}
 }
 addEventListener('hashchange',route);route();
