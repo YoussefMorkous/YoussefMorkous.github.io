@@ -32,5 +32,5 @@ Source: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-gi
 
 ## After it's live
 
-- Change `og:image` in the `<head>` of `index.html` to the full URL, for example `https://youssefmorkous.com/images/ulysses-v19-built.jpg`. That gives LinkedIn and iMessage a proper preview image.
+- `og:image` already points to the full GitHub Pages URL. If you move to a custom domain, update it there.
 - Put the link on your resume header, your LinkedIn "Featured" section and your email signature.
