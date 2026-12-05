@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youssef Morkous · Portfolio</title>
+<meta name="description" content="Youssef Morkous, Integrated Engineering (Mechanical + Electrical) student at UBC. Mechanical design, mechatronics and prototyping portfolio.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Youssef Morkous · Mechanical + Electrical Engineering Portfolio">
+<meta property="og:description" content="UBC Integrated Engineering student. Thrust-vectoring gimbal design for UBC Rocket, a morphing UAV wing, surgical robotics research. Looking for an 8-month co-op from May 2027.">
+<meta property="og:image" content="images/ulysses-v19-built.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='4' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, exact, engineer-to-recruiter; facts first, no fluff.
+   IDEA: a drawing sheet. Each project reads like a release package: title block, revision history, results.
+   PICTURE: a front-view drawing of the TVR two-axis gimbal, with centrelines and callouts.
+   COLOUR and TYPE: drafting white and ink black, steel grey planes, one signal-orange accent. Archivo + Inter.
+   LAYOUT: sheet-style hero, project index as a grid of cards, each card opens a full case study (#hash route). */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f7f5,#121314);--panel:light-dark(#ffffff,#1b1d1f);--ink:light-dark(#111213,#ecedee);
+--mute:light-dark(#5b5f63,#a2a7ad);--line:light-dark(#d9dad6,#2e3134);--steel:light-dark(#e6e7e3,#24272a);
+--acc:#ff5a1f;--acc-ink:light-dark(#c63d0c,#ff7a45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,64px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.band.alt{background:var(--steel)}
+.label{font-size:14px;font-weight:600;color:var(--acc-ink);margin:0 0 10px}
+.lede{font-size:18px;color:var(--mute)}
+/* nav */
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{font:800 18px Archivo,sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.brand i{width:12px;height:12px;background:var(--acc);display:inline-block;border-radius:2px}
+nav.links{display:flex;gap:4px;flex-wrap:wrap}
+nav.links a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:8px;color:var(--mute)}
+nav.links a:hover{color:var(--ink);background:var(--steel)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:var(--acc);border-color:var(--acc);color:#111}
+.btn:hover{border-color:var(--acc)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lede{margin-top:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:32px}
+.facts div{background:var(--panel);padding:14px 16px}
+.facts b{display:block;font:700 15px Archivo,sans-serif}
+.facts span{font-size:14px;color:var(--mute)}
+.sheet{background:var(--panel);border:1.5px solid var(--ink);border-radius:4px;position:relative;aspect-ratio:1/1;max-height:560px;width:100%}
+.sheet svg{position:absolute;inset:0;width:100%;height:100%}
+.sheet .tb{position:absolute;right:0;bottom:0;border-top:1.5px solid var(--ink);border-left:1.5px solid var(--ink);background:var(--panel);font-size:13px;display:grid;grid-template-columns:auto auto}
+.sheet .tb span{padding:5px 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sheet .tb span:nth-child(odd){color:var(--mute)}
+/* project cards */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .meta{font-size:14px;color:var(--mute)}
+.card .result{margin-top:auto;padding-top:10px;font-weight:600;font-size:15px;display:flex;gap:8px;align-items:baseline}
+.card .result::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none;transform:translateY(-1px)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.tags span{font-size:13px;padding:3px 9px;border-radius:99px;background:var(--steel);color:var(--ink)}
+/* figure + missing-image placeholder */
+.ph{position:relative;aspect-ratio:16/10;background:var(--steel);overflow:hidden;margin:0}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.missing img{display:none}
+#dbody>div>.ph.fit{aspect-ratio:auto;height:clamp(200px,30vw,320px)}
+.ph.fit{background:#fff}
+.card .ph{aspect-ratio:4/3}.ph.thumb{background:#fff}.ph.thumb img{object-fit:contain}.ph.fit img{object-fit:contain;padding:6px}
+.ph.missing{background:repeating-linear-gradient(135deg,transparent 0 10px,color-mix(in srgb,var(--line) 70%,transparent) 10px 11px),var(--steel)}
+.ph.missing::after{content:"Photos coming soon";position:absolute;inset:auto 10px 10px 10px;font-size:13px;color:var(--mute);background:var(--panel);padding:4px 8px;border-radius:6px;width:fit-content;max-width:calc(100% - 20px)}
+figure figcaption{font-size:14px;color:var(--mute);padding:8px 2px 0}
+/* experience */
+.xp{display:grid;gap:0;border-top:1.5px solid var(--ink)}
+.xp article{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.xp .when{font-size:15px;color:var(--mute);white-space:nowrap}
+.xp h3 small{display:block;font:500 15px Inter,sans-serif;color:var(--mute);margin-top:4px}
+ul.dots{margin:10px 0 0;padding-left:18px}ul.dots li{margin:4px 0;max-width:72ch}ul.dots li::marker{color:var(--acc)}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.skills>div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+/* contact */
+.contact{background:var(--ink);color:var(--bg)}
+.contact .lede{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.contact .btn{border-color:var(--bg);color:var(--bg)}
+.contact .btn.solid{background:var(--acc);border-color:var(--acc);color:#111}
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:24px 0 0;font-size:16px}
+.contact dt{opacity:.65}.contact dd{margin:0}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);text-align:center}
+/* detail view */
+#detail{display:none}
+body.detail #home{display:none}body.detail #detail{display:block}
+.back{font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--mute)}
+.back:hover{color:var(--ink)}
+.dhead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start;margin-top:8px}
+.spec{border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);font-size:15px}
+.spec div{display:grid;grid-template-columns:110px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.spec div:last-child{border-bottom:0}
+.spec dt{padding:9px 12px;color:var(--mute);border-right:1px solid var(--line)}.spec dd{margin:0;padding:9px 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin:28px 0 8px}
+.kpis div{border-left:3px solid var(--acc);padding:4px 0 4px 14px}
+.kpis b{display:block;font:800 clamp(24px,3vw,32px)/1.1 Archivo,sans-serif}
+.kpis span{font-size:14px;color:var(--mute)}
+.sec{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+.sec h3{font-size:22px}
+.rev{display:grid;gap:14px}
+.rev article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.rev h4{margin:0 0 4px;font:700 17px Archivo,sans-serif;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rev h4 em{font-style:normal;font-size:13px;font-weight:600;background:var(--ink);color:var(--bg);padding:2px 8px;border-radius:5px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:8px}
+.gal figure{margin:0}.gal .ph{border-radius:10px}
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:28px;border-top:1.5px solid var(--ink);margin-top:20px}
+@media (max-width:900px){.hero,.dhead,.two{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}.sheet{max-height:none}}
+#menu{display:none}
+@media (max-width:600px){
+ body{font-size:16px;line-height:1.65}
+ .band{padding:44px 20px}
+ header.top .wrap{padding:10px 20px;gap:0;flex-wrap:wrap}
+ #menu{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:20px;cursor:pointer;margin-left:10px}
+ header.top .btn.solid{min-height:44px;padding:8px 16px}
+ nav.links{order:3;width:100%;display:none;flex-direction:column;gap:0;padding:8px 0 4px}
+ header.top.open nav.links{display:flex}
+ nav.links a{padding:14px 4px;font-size:17px;border-top:1px solid var(--line);border-radius:0;color:var(--ink)}
+ html{scroll-padding-top:76px}
+ h1{font-size:40px}h2{font-size:30px}
+ .label{font-size:13px;line-height:1.5}
+ .lede{font-size:17px;line-height:1.65}
+ .hero{gap:32px}
+ .cta{gap:10px}.cta .btn{flex:1 1 140px;justify-content:center}
+ .facts{grid-template-columns:minmax(0,1fr);margin-top:28px}.facts div{padding:16px 18px}
+ .sheet{width:100%}
+ .head{margin-bottom:22px}.head .lede{font-size:16px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:20px}
+ .card .body{padding:20px;gap:10px}
+ .xp article{grid-template-columns:minmax(0,1fr);gap:6px;padding:26px 0}
+ ul.dots{padding-left:20px}ul.dots li{margin:8px 0}
+ .skills{gap:16px}.skills>div{padding:20px}.tags{gap:8px}.tags span{padding:5px 11px}
+ .two{gap:40px}
+ .dhead{gap:24px}
+ .spec div{grid-template-columns:84px minmax(0,1fr)}.spec dt,.spec dd{padding:11px 12px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;margin:28px 0 12px}
+ .sec{grid-template-columns:minmax(0,1fr);gap:12px;padding:32px 0}
+ .rev{gap:16px}.rev article{padding:18px}
+ .gal{grid-template-columns:minmax(0,1fr);gap:22px}.gal figcaption{font-size:14px}
+ .pager{flex-direction:column;gap:6px}
+ .contact .cta{flex-direction:column}.contact .cta .btn{flex:none;width:100%}
+ .contact dl{grid-template-columns:minmax(0,1fr);gap:2px}.contact dd{margin-bottom:12px;overflow-wrap:anywhere}
+}
+.sheet{aspect-ratio:1152/1653;max-height:none;width:min(100%,360px);justify-self:center}
+.media{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.rev .media{gap:20px}
+.figs{display:grid;gap:14px}
+@media (min-width:901px){.media.flip .figs{order:-1}}
+.hrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.hrow figure{margin:0;background:#fff;border:1px solid var(--line,#e3e3e3);border-radius:12px;overflow:hidden}.hrow img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:#fff}.hrow figcaption{padding:9px 12px;font-size:13px;color:#555;border-top:1px solid var(--line,#eee);background:#fff}.hrow figcaption b{color:#111;margin-right:4px}@media (max-width:700px){.hrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.xlogo{display:flex;align-items:center;justify-content:center;width:150px;height:60px;padding:10px 14px;margin-bottom:12px;background:#fff;border:1px solid var(--line);border-radius:10px}.xlogo img{display:block;max-width:100%;max-height:100%;object-fit:contain}.xlogo.dark{background:#000;border-color:#000}@media (max-width:900px){.xlogo{width:128px;height:50px;padding:8px 12px;margin-bottom:10px}}
+.core{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}.core span{font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.card .rolel{font-size:14px;font-weight:600}.card .more{font-size:14px;color:var(--acc);font-weight:600;margin-top:4px}.card .status{align-self:flex-start;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#fff3e8;color:#b4501b;border:1px solid #f3c9a8}
+.minorh{margin:44px 0 14px;font-size:18px}.minor{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}.mcard{display:flex;gap:14px;align-items:center;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit}.mcard:hover{border-color:var(--ink)}.mcard img{width:84px;height:64px;object-fit:contain;background:#fff;border-radius:8px;flex:none}.mcard div{display:flex;flex-direction:column;gap:2px;min-width:0}.mcard span{font-size:13px;color:var(--mute)}.mcard i{margin-left:auto;font-style:normal;color:var(--acc)}
+.embed{border:1px solid var(--line,#ddd);border-radius:12px;overflow:hidden;background:#f5f7f8}.embed iframe{display:block;width:100%;height:880px;border:0}@media (max-width:900px){.embed iframe{height:1500px}}
+.mf{margin:0}.mf img{display:block;width:100%;height:auto;max-height:460px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#fff}
+.mf figcaption{font-size:13px;color:var(--mute);padding:6px 2px 0}
+@media (max-width:900px){.media{grid-template-columns:minmax(0,1fr)}.media .figs{order:-1}}
+@media (min-width:901px){.figs:has(.mf:nth-child(3)){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.figs:has(.mf:nth-child(3)) .mf:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top"><i></i>Youssef Morkous</a>
+  <nav class="links" id="sitenav" aria-label="Sections">
+    <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn solid" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <button id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sitenav">☰</button>
+</div></header>
+
+<main id="home">
+<section class="band" id="top"><div class="wrap hero">
+  <div>
+    <p class="label">3rd-year Integrated Engineering · UBC · Mechanical + Electrical</p>
+    <h1>Youssef Morkous</h1>
+    <p class="lede">I'm a third-year Integrated Engineering student at the University of British Columbia, specializing in mechanical and electrical engineering. Most of my time goes into hardware. I lead mechanical design on UBC Rocket's thrust-vectoring vehicle, I'm building a vibration-damped drilling end-effector for a surgical robot in the Clare Lab, and I've spent two summers at Sysmex diagnosing faults in, calibrating and installing hematology analyzers.</p>
+    <p><b>I'm looking for an 8-month mechanical or mechatronics co-op starting May 2027.</b></p>
+    <div class="cta">
+      <a class="btn solid" href="#projects">See projects</a>
+      <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+    <div class="core"><span>SolidWorks</span><span>GD&amp;T</span><span>FEA</span><span>DFM / DFA</span><span>CNC + lathe</span><span>FDM + SLA printing</span><span>ESP32 / Arduino</span><span>C / C++</span><span>MATLAB</span><span>Sensors + DAQ</span></div>
+    <div class="facts">
+      <div><b>Mechanical Director</b><span>UBC Rocket, Thrust Vectoring Rocket</span></div>
+      <div><b>Student Researcher</b><span>UBC Clare Lab, surgical robotics</span></div>
+      <div><b>2 summers in industry</b><span>Sysmex Canada, projects and operations</span></div>
+    </div>
+  </div>
+  <figure class="sheet" style="margin:0">
+    <img src="images/me-intro.jpg" alt="Portrait of Youssef Morkous" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain">
+    
+  </figure>
+</div></section>
+
+<section class="band alt" id="projects"><div class="wrap">
+  <div class="head"><div><p class="label">Selected work</p><h2>Engineering projects</h2></div><p class="lede" style="margin:0">Each one covers the problem, what I did, and how it turned out.</p></div>
+  <div class="grid" id="cards"></div>
+  <h3 class="minorh">Other projects</h3>
+  <div class="minor" id="minor"></div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+  <div class="head"><div><p class="label">Experience</p><h2>Industry, research and design teams</h2></div></div>
+  <div class="xp">
+    <article><div class="when"><span class="xlogo"><img src="images/logo-ubc.png" alt="University of British Columbia logo"></span>Sep 2026 – present</div><div><h3>Student Researcher, surgical robot end-effector R&amp;D<small>UBC Clare Lab</small></h3><ul class="dots">
+      <li>Developing a momentum-wheel stabilization system to mitigate machining-induced vibration and improve robotic surgical drilling precision.</li>
+      <li>Designing a compact electromechanical end-effector for an Elite Robots CS620 cobot, integrating motors, shafts, bearings and precision mechanical interfaces.</li>
+      <li>Designing custom housings and mounts for CNC machining and lathe fabrication, considering bearing fits, shaft alignment and rotor balancing.</li>
+      <li>Planning synthetic bone drilling tests and FRF analysis using accelerometers and laser displacement measurements to quantify vibration and tool-tip displacement.</li></ul>
+      <p style="margin:12px 0 0"><a href="#clare">More on this project →</a></p></div></article>
+    <article><div class="when"><span class="xlogo"><img src="images/logo-ubcrocket.png" alt="UBC Rocket logo"></span>Sep 2025 – present</div><div><h3>Mechanical Director, Thrust Vectoring Rocket<small>UBC Rocket</small></h3><ul class="dots">
+      <li>Leading a team of 10 engineers, overseeing mechanical design, prototyping and technical design reviews for thrust-vectoring and landing systems.</li>
+      <li>Developed 9+ CAD iterations of a servo-driven, two-axis gimbal, optimizing gear transmissions to minimize backlash and improve manufacturability.</li>
+      <li>Developing an instrumented drop-testing rig using FEA, strain gauges and accelerometers to evaluate structural performance and landing configurations.</li></ul>
+      <p style="margin:12px 0 0"><a href="#ulysses">Read the case study →</a></p></div></article>
+    <article><div class="when"><span class="xlogo"><img src="images/logo-sysmex.png" alt="Sysmex logo"></span>Jun 2026 – Sep 2026</div><div><h3>Project and Operations Intern II<small>Sysmex Canada Inc.</small></h3><ul class="dots">
+      <li>Led 20 projects across 4 provinces, coordinating cross-functional teams and contributing approximately $1.9M in revenue through successful analyzer implementation.</li>
+      <li>Developed an Excel-based system evaluating 8 performance metrics across 250+ analyzers at 68 hospital sites, identifying inefficiencies to improve hospital workflows.</li>
+      <li>Performed troubleshooting, fault diagnosis and maintenance on 15 hematology analyzers, ensuring electromechanical equipment reliability and operational readiness.</li></ul></div></article>
+    <article><div class="when"><span class="xlogo"><img src="images/logo-sysmex.png" alt="Sysmex logo"></span>Jun 2025 – Sep 2025</div><div><h3>Project and Operations Intern<small>Sysmex Canada Inc.</small></h3><ul class="dots">
+      <li>Diagnosed mechanical and electrical faults, performed corrective repairs and calibrated 17+ hematology analyzers to support reliable equipment operation.</li>
+      <li>Led installation projects across 2 provinces, managing cross-functional teams to implement 4 analyzers while meeting technical and timeline requirements.</li>
+      <li>Audited 100+ pocH-100i analyzers, reviewing serial records to ensure documentation accuracy, traceability and compliance with retention standards.</li></ul></div></article>
+  </div>
+</div></section>
+
+<section class="band alt" id="skills"><div class="wrap">
+  <div class="head"><div><p class="label">Toolbox</p><h2>Skills</h2></div></div>
+  <div class="skills">
+    <div><h3>Mechanical design</h3><p style="margin:10px 0 12px;color:var(--mute);font-size:15px">Gimbal and gear-train design for UBC Rocket, a compliant TPU wing rib tuned with FEA, steering and frames for the e-bike, and a cobot end-effector with bearing fits and rotor balancing.</p><div class="tags"><span>SolidWorks</span><span>Onshape</span><span>Parametric CAD</span><span>GD&amp;T</span><span>FEA</span><span>Modal analysis</span><span>CFD (XFLR5, STAR-CCM+, Flow Sim)</span><span>Gear and bearing design</span><span>Engineering drawings</span><span>DFM / DFA</span></div></div>
+    <div><h3>Electrical and controls</h3><p style="margin:10px 0 12px;color:var(--mute);font-size:15px">An ESP32-S3 control board driving six PWM servo channels on split supplies, IMU sensing over I²C, H-bridge motor drive and IR arrays on the line follower, and fault diagnosis on hematology analyzers at Sysmex.</p><div class="tags"><span>ESP32 / Arduino</span><span>C / C++</span><span>Python</span><span>MATLAB</span><span>PLC</span><span>PWM motor and servo control</span><span>Sensor integration (IMU, IR, ultrasonic)</span><span>Power distribution</span><span>Soldering</span><span>Data acquisition</span></div></div>
+    <div><h3>Manufacturing and testing</h3><p style="margin:10px 0 12px;color:var(--mute);font-size:15px">Printed and machined parts that fly and get crashed, wind tunnel testing, strain-gauge and accelerometer instrumentation, and image-based shape measurement with OpenCV.</p><div class="tags"><span>FDM (CF-nylon, PETG, TPU)</span><span>SLA resin</span><span>Fusion CAM</span><span>CNC machining</span><span>Lathe</span><span>Waterjet and laser cutting</span><span>Wind tunnel testing</span><span>Strain gauges</span><span>Test fixture design</span><span>OpenCV</span></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap two">
+  <div>
+    <img src="images/me-tvr-lab.jpg" alt="Youssef Morkous with the Ulysses vehicle in the UBC Rocket lab" style="width:min(260px,70%);aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:14px;margin-bottom:22px;display:block">
+    <p class="label">About</p>
+    <h2>About me</h2>
+    <p class="lede" style="margin-top:18px">I like problems where the first version doesn't work. Most of what I know came from finding out why: gears with too much backlash, inserts pulling out under load, one signal wire trying to drive two servos.</p>
+    <p>I'd rather build something, test it and fix it than polish it forever on screen. I also like working under pressure with people who care, whether that's a design review for the rocket team or a 24-hour CAD sprint.</p>
+    <h3 style="margin-top:26px">Outside engineering</h3>
+    <p style="margin-top:8px">I spend as much time outdoors as I can. In winter that means skiing, and the rest of the year it's hiking, long-distance running and soccer. I also run the UBC Coptic Orthodox Student Association.</p>
+    <div class="core" style="margin-top:12px"><span>Skiing</span><span>Hiking</span><span>Long-distance running</span><span>Soccer</span></div>
+  </div>
+  <div>
+    <h3>Education</h3>
+    <p style="margin-top:8px"><b>University of British Columbia, Vancouver</b><br>Bachelor of Integrated Engineering, mechanical and electrical concentrations<br><span style="color:var(--mute)">Expected graduation April 2029 · Co-op available May 2027 – January 2028</span></p>
+    <h3 style="margin-top:22px">Awards</h3>
+    <ul class="dots"><li>Dean's List</li><li>BC Excellence Scholarship</li><li>Future Leader Award</li><li>Involvement in School Life Award (2×)</li><li>Regroupement des directions francophones de la C.-B. award</li></ul>
+    <h3 style="margin-top:22px">Leadership</h3>
+    <ul class="dots"><li><b>President, UBC Coptic Orthodox Student Association</b> (Sep 2026 – present): leading a community of 30+ active members.</li><li><b>High school student government President</b> (2023 – 2024): led 30+ executives and class representatives and organized 10+ events and fundraisers.</li></ul>
+  </div>
+</div></section>
+</main>
+
+<main id="detail"><section class="band"><div class="wrap" id="dbody"></div></section></main>
+
+<section class="band contact" id="contact"><div class="wrap two">
+  <div>
+    <p class="label" style="color:var(--acc)">Contact</p>
+    <h2>Get in touch</h2>
+    <p class="lede" style="margin-top:18px">I'm looking for mechanical and mechatronics co-op roles from May 2027 to January 2028. Email is the best way to reach me.</p>
+    <div class="cta">
+      <a class="btn solid" href="mailto:youssef.morkous@icloud.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/youssef-morkous/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+  </div>
+  <dl>
+    <dt>Email</dt><dd>youssef.morkous@icloud.com</dd>
+    <dt>LinkedIn</dt><dd>linkedin.com/in/youssef-morkous</dd>
+    <dt>Based in</dt><dd>Vancouver, BC</dd>
+  </dl>
+</div></section>
+<footer>© 2026 Youssef Morkous</footer>
+
+<script>
+{
+const P=[{"id":"ulysses","thumb":"ulysses-thumb.jpg","place":{"problem":[2],"mine":[1,10],"rev":[[],[12,3],[13,5,6],[20,0,19],[16,17,18],[9]],"results":[14,8],"next":[15,4]},"title":"Ulysses: thrust-vectoring test vehicle","org":"UBC Rocket · Thrust Vectoring Rocket team","when":"Sep 2025 – present","role":"Mechanical Director (team of 10)","tags":["SolidWorks","OnShape","FEA","Gear design","Resin + FDM printing","CNC / waterjet"],"result":"35%+ lighter gimbal, backlash designed out","summary":"Ulysses is UBC Rocket's platform for developing thrust vector control (TVC) and propulsive landing. Instead of fins, it steers by tilting its thrust on a two-axis gimbal. It flies on electric motors rather than a rocket engine, so the controls team can test rocket-style landing algorithms without the risk of a live motor. It was built for the 2026 Launch Canada Challenge and is the stepping stone to a liquid-fuelled TVC rocket. As Mechanical Director I lead a team of 10 and own the gimbal: frame geometry, gear train, actuation, wire routing, and making it survive vibration and hard landings.","kpis":[["35%+","lighter printed structure, V1.0 to V1.5"],["20°","gimbal travel in pitch and yaw"],["9+","CAD iterations of the gimbal"],["10","engineers I lead"]],"problem":"We set the requirements with the avionics and controls teams: 20° of travel in pitch and yaw, a thrust line that stays on the vehicle's centreline, room for the avionics, and a landing system that protects the expensive parts. A test vehicle is also going to crash, so it has to be cheap and quick to repair. Every decision got traded against weight, backlash, friction, print time and how fast we could get flying again.","mine":["Designed the two-axis, servo-driven gimbal through every revision, using parametric SolidWorks assemblies that carry bearing fits, gear centre distances and tolerances","Ran static FEA (von Mises) on the gimbal mount to find lightly loaded regions and remove material with confidence","Redesigned the pivots, fasteners and gear train to take out friction and backlash","Prototyped in carbon-fibre nylon (FDM) and resin (SLA), and I'm planning CNC and waterjet-cut aluminium for flight hardware","Developing an instrumented drop-test rig with strain gauges and accelerometers to compare landing-leg configurations","Lead the 10-person mechanical team: set priorities, run design reviews, and integrate with the avionics, controls and propulsion teams"],"revs":[["V0.5","Proof of concept","A miniature gimbal on two 9 g plastic servos, printed in under an hour to check the kinematics. It moved, and it showed us what to fix: friction at the screw joints, heat-set inserts pulling out under load, no cable routing, and stress concentrations at sharp corners."],["V1.0","First full prototype","Metal-gear servos with a 1 µs dead band for fine angular resolution, carbon-fibre nylon parts, and ribs and fillets instead of sharp corners. The pivots ran on bronze bushings with steel shoulder screws, and four 5 mm carbon-fibre legs braced at 45° took the landing loads. Testing exposed the problems: too much friction in the bushings, visible backlash from FDM-printed gears, legs partly held on with glue, and a vehicle too heavy for the thrust we had."],["V1.5","Test platform","I replaced the bushings with 6×10×3 mm ball bearings and moved the gears to resin prints. I generated the spur gears in Onshape with a 0.2 mm backlash offset to absorb print tolerance, and that combination took the slop out of the gear train. Captured hex-nut slots replaced heat-set inserts, which fixed alignment and made assembly faster. Stacking the two servos kept the centre of mass on the thrust axis. The von Mises results showed where the structure was barely loaded, so I cut material there and merged the upper structure into the gimbal frame, removing a bolted joint. The printed structure came out over 35% lighter. The gimbal is now two FDM parts (about 5 h of printing), two resin parts (about 10 h) and 1–2 h of assembly. The landing legs were meant to work as a replaceable fuse that breaks and absorbs energy on a hard landing. In testing they sheared off too often on larger impacts, and for a test platform that has to be reliable, that was the next thing to fix."],["V1.9","Gimbal test configuration","Built without legs to test the gimbal on our test stand. The single coaxial motor, which made about 1.2 kg of thrust on our custom thrust stand, was replaced by two separate drone motors in the thrust cage at roughly 1.5 kg each. That raised the payload limit considerably. The battery now stands vertically on top of the avionics to move the centre of mass higher. The avionics and flight-controller stack is more compact, with mezzanine boards and wire harnesses for cleaner wiring. We also redesigned the component clamps to grip harder and adjust more easily, so we can slide parts along the frame and tune the centre of mass along the roll axis."],["V1.95","Landing legs rebuilt for impacts","On V1.5, larger impacts loaded the carbon-fibre legs in bending and they sheared off. Carbon-fibre rod is much stronger carrying load along its axis than in bending, so we changed the layout. Each leg is now a long main rod with two braces meeting it at a shared junction, forming a triangle that turns an impact into mostly axial load in the rods. To pick the angles and lengths we used Landing Leg Lab, a 3D visualization tool built with AI assistance. It lets us change rod length, leg angle and junction position, then check floor clearance and that the gimbal and thrust cage stay clear of the legs through their full range of motion before anything goes into CAD. The body and legs are printed and assembled. Next they go on a drop-test rig we are building, which will use an accelerometer and strain gauges to measure body deformation, peak deceleration and how much impact energy the legs absorb."],["V2.0","Liquid-propulsion ready","In design now: self-retracting landing legs with emergency deployment, a rack-and-pinion gimbal for more mechanical advantage and actuation force, a fuel-tank module, and a thrust cage in waterjet-cut 6061 aluminium with curved struts that avoid sharp stress concentrations. This is the last validation step before a liquid-fuelled vehicle."]],"results":["Gear-train backlash eliminated with resin-printed gears and a tuned 0.2 mm tooth offset","Printed structure over 35% lighter from V1.0 to V1.5, with fewer parts and one less bolted joint","Pivot friction cut by moving from bronze bushings to ball bearings","A crash now costs a leg swap, not a rebuild"],"next":["Endurance testing: running the gimbal under load for long periods to find weak points before they show up in flight","Finishing the drop-test rig (accelerometer and strain gauges) and using it to compare V1.95 legs against V1.5 on deceleration, body strain and energy absorbed","Characterising gimbal response with magnetic encoders so the controls team knows how fast it can correct","Long term: a liquid-fuelled TVC rocket, built with the propulsion team"],"links":[["SolidWorks Pack and Go of the V1.5 assembly","https://drive.google.com/file/d/12Db7RMgKlRUmuhc8zCbbMRIrMbgGK0RG/view?usp=sharing"]],"imgs":[["ulysses-v19-cad.jpg","Ulysses V1.9: twin-motor thrust cage, compact avionics stack and vertical battery","c"],["me-tvr-lab.jpg","Me with the Ulysses vehicle in the lab, February 2026"],["ulysses-01.jpg","Gimbal and landing-leg assembly"],["ulysses-02.jpg","Gimbal, motor and propeller from below"],["ulysses-03.jpg","Bottom view with all four landing legs"],["ulysses-04.jpg","Stacked-servo gimbal, which keeps the centre of mass on the thrust axis"],["ulysses-05.jpg","Gimbal frame with resin-printed gear and captured nut slots"],["ulysses-06.jpg","Gear mesh check against the frame"],["ulysses-07.jpg","Merged upper structure and gimbal frame"],["ulysses-08.jpg","V2.0 concept"],["ulysses-fea1.jpg","Von Mises stress study used to decide where material could come out"],["ulysses-fea2.jpg","Second load case on the gimbal mount"],["ulysses-photo-gimbal.jpg","Printed gimbal prototype on the bench"],["ulysses-exploded.jpg","Exploded view of the V1.5 gimbal stack"],["ulysses-photo-built1.jpg","The built vehicle: gimbal, motor and legs"],["ulysses-photo-built2.jpg","Built vehicle from below"],["ulysses-v195-cad.jpg","V1.95 leg layout in CAD: lower main rods with two upper braces per leg"],["ulysses-v195-print.jpg","V1.95 printed body and legs, before the gimbal goes in"],["ulysses-leglab.jpg","Landing Leg Lab, the AI-assisted 3D tool we use to compare leg layouts against the gimbal motion envelope"],["ulysses-v19-close.jpg","V1.9 close-up: mezzanine avionics stack above the gimbal housing and twin-motor thrust cage"],["ulysses-v19-built.jpg","V1.9 assembled in the UBC Rocket lab: flight controller on top, battery in its clamp, gimbal housing and twin-motor thrust cage"]],"embed":{"title":"Try it: Landing Leg Lab","src":"tools/leg-lab.html","text":"This is the tool we used to choose the V1.95 leg layout. Pick an arrangement, change rod length, leg angle and junction position, then move the gimbal or run the full motion check to see whether the thrust cage and propeller stay clear of the legs and the floor. It was built with AI assistance as a geometry check only: it does not model forces, buckling or impact."},"heroRow":[[15,"V1.5","built vehicle"],[20,"V1.9","built for gimbal testing"],[17,"V1.95","reworked landing legs"],[9,"V2.0","liquid-propulsion concept"]]},{"id":"wing","thumb":"wing-thumb.jpg","place":{"problem":[9],"mine":[11,4],"rev":[[5,6],[1,3,0],[12],[7]],"results":[8],"next":[2]},"title":"Morphing trailing-edge wing for UAVs","org":"IGEN 230, Engineering Design","when":"Dec 2025 – Apr 2026","role":"Team of 6: electronics, wiring, airfoil design","tags":["XFLR5","STAR-CCM+","SolidWorks FEA","ESP32-S3","Python / OpenCV","Wind tunnel"],"result":"Met all 6 design requirements; up to 6× L/D in tunnel tests","summary":"Fixed wings are shaped for one flight condition, usually cruise, and lose efficiency everywhere else. Small UAVs feel this most because they spend most of their time manoeuvring. Our team designed, built and tested a 0.6 m half-wing (aspect ratio 6, representative of a 1.2 m-span UAV) whose rear 40% bends continuously, with no hinges or gaps. An IMU measures angle of attack, an ESP32-S3 looks up the most efficient shape, and six cable-driven servos bend the trailing edge into it.","kpis":[["6 / 6","design requirements passed"],["≥ 33%","L/D gain at every AoA we tunnel-tested"],["~21°","stall angle, 20%+ later than baseline"],["< 2 mm","shape error after calibration"]],"problem":"We set six numeric requirements: a UAV-representative size, a skin that stays continuous and never deforms permanently, camber updates within 1 second of an angle change, at least 5% better lift-to-drag than a fixed NACA 2412 at off-design angles, and a physical shape within 2 mm of the simulated one. The last one is the hard part, because a flexible structure has to land on a specific airfoil shape every time.","mine":["Chose the ESP32-S3 because it can drive six independent 50 Hz PWM channels while reading the IMU over I²C, and chose MG90S servos (2.5 kg·cm) for the torque the TPU tail needed","Wired and soldered the control board. The first version shared one signal pin between two servos, which gave weak, erratic motion. I rebuilt it with a dedicated GPIO per servo, which made every rib individually addressable and calibratable","Split the power: servos on a separate 6 V battery and the logic on 5 V, so current spikes from six servos moving at once can't brown out the controller","Helped develop the variable-camber airfoil geometry, especially the smooth transition from the rigid front to the flexible tail"],"revs":[["01","Shaping the airfoil","We started from a NACA 2412 (mild 2% camber, well documented), kept the front 60% rigid and let the rear 40% bend. A spreadsheet algorithm treated the camber line as inextensible, so the flexible section keeps its length as it curves, the way real TPU does. A cubic smoothstep blends the rigid and flexible sections so there's no kink. That gave 31 profiles from 20° up to 40° down in 2° steps. We batch-ran all of them in XFLR5 from −20° to +20° angle of attack at 12.2 m/s (Reynolds number under 200,000), cross-checked in STAR-CCM+, and picked the best lift-to-drag profile at each angle for the control lookup table."],["02","Ribs and actuation","We compared cable-driven ribs, pushrods and a shared driveshaft, and went with one servo per rib so each rib could be built, tested and calibrated on its own. Each rib has a rigid PETG front that holds the servo, joined by a dovetail to a TPU 95A \"fishbone\" tail, chosen for elasticity and fatigue resistance. We iterated the fishbone in SolidWorks FEA, applying servo torque and comparing the deformed shape to the target airfoil. A 1 mm steel cable runs through upper and lower channels, so turning the servo tensions one side and releases the other. Six ribs sit on a 1.6 cm plywood spar at quarter chord under a 0.5 mm silicone skin held in tension."],["03","Electronics and control","The ESP32-S3 reads the MPU-6050 over I²C. A complementary filter on the accelerometer and gyro data gives a stable angle, zeroed at boot by averaging the first 200 readings. The controller looks up the target servo position, interpolating linearly between table entries, and writes 50 Hz PWM to each servo. Global and per-servo offsets correct for build tolerances. Servo position updates within about 10 ms."],["04","Testing","The tunnel schedule meant testing before the morphing wing was finished, so we printed fixed 20 cm \"snapshots\" of key shapes. We tested them in UBC's Parkinson Wind Tunnel after calibrating the lift and drag axes. To check the real wing, we photographed the rib and wrote a Python/OpenCV script. It isolates the trailing edge, fits curves to its upper and lower surfaces, converts them to airfoil coordinates and ranks the closest simulated shapes by RMSE. The second-best match tells you which way the rib is off, so we knew whether to adjust cable tension or servo offset."]],"results":["All six design requirements passed","Every cambered shape beat the flat baseline in the tunnel, by at least 33%; at 4° angle of attack, a 6° downward tail gave about 6× the baseline lift-to-drag","Simulations showed at least a 5% gain at off-design angles, and stall moved to just over 21°, more than 20% later than the baseline","After calibration, every tested profile was within the 2 mm shape tolerance","Tunnel values came in about 3× lower than the 2D simulations once normalized. We put that down to 3D effects like induced drag on the square test models; the trends matched"],"next":["Hand-applied skin had uneven tension, and adhesive in the cable channels added friction. A tensioning jig and controlled adhesive would make it repeatable","Test the working morphing wing in the tunnel, not just fixed snapshots","Close the loop between the OpenCV shape check and the servo offsets so calibration is automatic","Use topology optimization in Rhino/Grasshopper with measured TPU properties so the rib bends closer to the target shapes","Scale to a full wing with synchronized control for RC flight testing"],"links":[],"imgs":[["wing-gs.jpg","A single rib bending its trailing edge"],["wing-02.jpg","CAD of the six-rib half-wing"],["wing-03.jpg","Assembled frame before the skin went on"],["wing-04.jpg","SolidWorks FEA on the fishbone tail"],["wing-05.jpg","Final control board: ESP32-S3 with a dedicated PWM line per servo"],["wing-06.jpg","CFD on a morphed profile"],["wing-07.jpg","Simulated L/D, morphing vs. baseline NACA 2412"],["wing-08.jpg","Printed snapshot models in the Parkinson Wind Tunnel"],["wing-09.jpg","Wind tunnel vs. XFLR5, normalized L/D"],["wing-10.jpg","Early concept sketches"],["wing-11.jpg","Rib in its neutral position"],["wing-schem.jpg","Control board schematic: ESP32-S3, MPU-6050 and six servo channels on split 5 V / 6 V supplies","c"],["wing-high.jpg","Rib at its upper deflection limit"]]},{"id":"robot","thumb":"robot-gs.jpg","place":{"problem":[2],"mine":[1],"rev":[[5],[3,4],[7]],"results":[6]},"title":"Autonomous line-following robot","org":"IGEN 230, Engineering Design","when":"Jan 2026","role":"Led mechanical and electrical integration","tags":["C / C++","Arduino","State machines","SolidWorks","3D printing"],"result":"100/100; ran every course both ways untouched","summary":"An autonomous robot that follows a line through sharp turns, gaps, intersections and obstacles. It completed every required course, in both directions, with no hardware or code changes between runs, and scored 100/100.","kpis":[["100/100","final grade"],["0","changes between courses"],["5","IR sensors"]],"problem":"Follow the line reliably through sharp turns, gaps, intersections and obstacles, under different lighting, on several courses and in both directions.","mine":["Led mechanical and electrical integration: five IR sensors, an ultrasonic sensor, an H-bridge and two DC gear motors on one compact chassis","Designed the chassis in SolidWorks and printed it, with recessed fasteners, modular sensor mounts and routed wiring so it could be serviced quickly between runs","Wrote and tuned the finite-state machine in C/C++ on Arduino that ties sensing and motor control together","Ran the test-and-fix loop across four courses and changing lighting"],"revs":[["HW","Hardware","An Arduino drives two DC gear motors through an H-bridge with PWM speed control. Five IR reflectance sensors give line position, and potentiometers set each detection threshold, so it can be retuned for new lighting in seconds. Obstacles are picked up by an ultrasonic sensor and ADC-based sensing. The motors run from a separate 9 V supply and the logic from AA batteries, because a single supply couldn't deliver enough motor current without disturbing the controller."],["ME","Mechanical","Fully modelled in CAD before printing. The chassis carries the breadboard deck on printed standoffs, the sensor bar at the front and the batteries low for stability. The first build wandered on straight sections, so I added a fifth, centre IR sensor to the bar."],["SW","Control","A real-time loop with sensor filtering and PWM steering, built as a finite-state machine. It covers normal tracking with soft and sharp turns, turns past 90°, intersections (detected by sensor overlap), a staged recovery when it loses the line (coast, then turn, then spin), and a multi-step obstacle bypass. Mechanical bump detection proved unreliable, so I replaced it with software ADC detection and a recovery routine."]],"results":["Completed every course in both directions with no setup changes and no intervention","100/100 final grade","Each failure mode had a targeted fix: adjustable thresholds for lighting, a centre sensor for straight-line stability, split power for motor torque, and ADC-based detection for obstacles"],"next":[],"links":[],"imgs":[["robot-gs.jpg","Front: ultrasonic sensor up top, angled bumper below"],["robot-02.jpg","Side view: H-bridge driver, Arduino and threshold potentiometers"],["robot-tracks.jpg","The four test courses"],["robot-cad.jpg","Chassis CAD"],["robot-bumper.jpg","Front sensor bar and bumper mount"],["robot-under.jpg","Underside: IR sensor array and wiring"],["robot-obstacle.jpg","Lined up against the obstacle stack"],["robot-cad2.jpg","Chassis CAD, side view"]]},{"id":"clare","title":"Momentum-wheel stabilizer for surgical drilling","org":"UBC Clare Lab · research project","when":"Sep 2026 – present","role":"Student researcher, mechanical design","tags":["SolidWorks","Mechatronics","CNC + lathe","Vibration testing","Cobots"],"result":"In progress: design and test planning","summary":"Lightweight collaborative robots are cheap and easy to work with, but they flex. During bone drilling that flex turns into vibration and position error. Earlier UBC research showed that spinning momentum wheels mounted on a robot can change how it responds and cut vibration during machining. Our team is trying to bring that idea down to the scale of a surgical tool on an Elite Robots CS620 cobot.","kpis":[],"problem":"Can a small add-on module make a lightweight cobot behave like a much stiffer robot while it drills, without making the tool too big or heavy to use?","mine":["Designing the compact end-effector that carries the momentum wheels and the drill, including motors, shafts and bearings","Designing housings and mounts for CNC and lathe work, with attention to bearing fits, shaft alignment and rotor balance","Helping plan drilling tests on synthetic bone, measuring vibration and tool-tip displacement with and without the wheels running"],"revs":[["NOW","Where it stands","We've talked with surgeons, OR staff and surgical robotics engineers to pin down what the tool needs to do, and we're now working through the end-effector design and the test plan. More to come as we build and test it."]],"results":[],"next":[],"links":[],"imgs":[["clare-01.jpg","Elite Robots CS620, the cobot our end-effector is built for","c"]],"status":"In progress"},{"id":"ebike","thumb":"ebike-gs.jpg","place":{"problem":[1],"mine":[3,5,6],"rev":[[10,8,7],[9,2]]},"title":"Recumbent e-bike","org":"APSC 171, Engineering Drawing and CAD/CAM","when":"Jan – Apr 2025","role":"Mechanical sub-team, team of 10","tags":["SolidWorks","Motion studies","CFD","3D printing","Laser cutting"],"result":"Best in section, top 10 in the class","summary":"A first-year design project: an enclosed electric recumbent for low-emission city commuting, designed in SolidWorks and proven with a working, motor-driven scale prototype. I was on the mechanical sub-team and designed the steering, frame, pedal and suspension systems.","kpis":[["Best","in discussion section"],["Top 10","in the class overall"]],"problem":"Fit two-wheel front steering, suspension, adjustable pedals, a split frame and a hub motor into one compact, comfortable design, then prove it with a working scale model.","mine":["Designed the two-front-wheel steering linkage for tight, precise turning in a compact footprint","Designed the front frame, which carries the steering, suspension and pedal systems","Designed the rear frame members, including the drive-motor supports","Designed an interlocking joint so the front and rear frames lock together securely and can be separated","Designed a sliding, adjustable pedal assembly so riders of different heights fit","Integrated coil-over suspension at the front wheels for rider comfort","Printed parts and led assembly of the mechanical systems"],"revs":[["CAD","Design and simulation","Full part and assembly models in SolidWorks, with motion studies to check the steering and pedal mechanisms and fit checks against the electrical and structural parts. I helped run CFD in SolidWorks Flow Simulation on the enclosed body to cut drag, and used tolerance analysis and design iterations to make parts buildable."],["BUILD","Build and test","Parts were 3D printed and laser cut, then assembled on site, where we sorted out integration problems between subsystems. We then tested the prototype's drive, steering response and structural integrity."]],"results":["A working, motor-driven scale prototype","Best in our discussion section and top 10 in the class"],"next":[],"links":[],"imgs":[["ebike-gs.jpg","Enclosed recumbent design in SolidWorks"],["ebike-01.jpg","Full assembly in SolidWorks"],["ebike-02.jpg","The prototype on its first run"],["ebike-03.jpg","Two-front-wheel steering with suspension"],["ebike-04.jpg","Steering linkage from above"],["ebike-05.jpg","Sliding, adjustable pedal assembly"],["ebike-06.jpg","Front suspension"],["ebike-07.jpg","Rear-wheel drive motor mount"],["ebike-08.jpg","Front and rear frames separated at the interlocking joint"],["ebike-photo.jpg","The finished prototype"],["ebike-cfd.jpg","CFD on the enclosed body"]],"video":"ebike-video.mp4"},{"id":"xwing","thumb":"xwing-gs.jpg","place":{"problem":[1],"mine":[2,6,8],"rev":[[4,5,7]],"results":[3]},"title":"X-Wing in 24 hours","org":"UBC EngSoc SolidWorks 24-Hour Sprint","when":"Mar 2025","role":"Team member","tags":["SolidWorks","Mechanisms","Rendering"],"result":"5th of 15 teams, in our first competition","summary":"The theme was fictional devices, and we had 24 hours to come up with, model and render one. We picked the X-Wing because it's recognizable and full of moving parts. Most of us had only been using SolidWorks for about three months.","kpis":[["5th","of 15 teams"],["24 h","concept to final render"],["3-DOF","working joystick"]],"problem":"Model something recognizable with mechanisms that actually work, in one day, as a team that was still new to CAD.","mine":["Engineered articulating S-foil wings that open and close like the original","Designed a 3-DOF control joystick in the cockpit that rotates and tilts","Modelled retractable landing gear with working linkages","Helped detail the cockpit and the engine sections"],"revs":[["FLOW","How we worked","We split the model so everyone could build in parallel, fixed broken geometry as we went, and pushed through software crashes late into the night."]],"results":["Placed 5th of 15 teams","Came away much faster in SolidWorks and better at dividing up a design under time pressure"],"next":[],"links":[["Our LinkedIn post about the weekend","https://www.linkedin.com/feed/update/urn:li:activity:7310758116822863874/"]],"imgs":[["xwing-gs.jpg","Isometric front view"],["xwing-02.jpg","Wings closed, front"],["xwing-03.jpg","Wings closed, rear"],["xwing-04.jpg","Isometric rear view"],["xwing-05.jpg","Engine section cut-away"],["xwing-06.jpg","Cockpit and 3-DOF joystick"],["xwing-07.jpg","Canopy open, with R2-D2 in the socket"],["xwing-08.jpg","Retractable landing gear"],["xwing-09.jpg","Front close-up"]]},{"id":"safespace","place":{"problem":[10,1],"rev":[[2],[3],[4]],"work":[[5,6],[7,8],[9]]},"revTitle":"How SafeSpace works","title":"SafeSpace: incident reporting for construction","org":"APSC 169, Sustainable Engineering Design","when":"Dec 2024","role":"Project planning and solution analysis","tags":["Project management","Critical path","Decision matrix","Prototyping"],"result":"Working web prototype of the reporting system","summary":"The excavation problems at the UBCO downtown Kelowna tower damaged neighbouring buildings and forced an evacuation. Our team looked at why information broke down on B.C. construction sites and designed SafeSpace: checklist-based incident reports, a monthly check-in dashboard, and a scoring system that ranks incidents by severity.","kpis":[["3","tools in one system"],["Top 3","ideas picked by weighted matrix"]],"problem":"On big construction projects, problems get noticed but don't get reported or acted on in time, which wastes resources and money.","mine":["Built the work breakdown structure and network diagrams, and ran the critical path analysis","Scored our ideas in a weighted decision matrix to pick the top three","Analysed survey results for one of the concepts to refine the final design","Reviewed the design with the ladder of inclusive innovation framework"],"revs":[["01","Checklist loops","Employees report an incident through a short, guided checklist that captures the department, how urgent it is and what has to happen right away. Every report is saved immediately, so patterns and costs can be tracked over time. We tuned the number and length of questions using our prototype survey data."],["02","Monthly check-ins","A shared log lists every report and whether it has been dealt with. Managers review it monthly, so trends get spotted and acted on instead of piling up."],["03","Damage quantification","Each incident is placed on a likelihood vs. consequence chart and ranked by severity. That ranking decides what gets fixed first and where resources go."]],"work":[["PM","Project management","I built our work breakdown structure and network diagram to put every task in order, then ran a critical path analysis so we knew which tasks couldn't slip."],["SA","Solution analysis","I scored our ideas in a weighted decision matrix to find the top three. We tested our riskiest assumptions with Google Forms surveys, and I analysed the results for one concept to refine the final design."],["IA","Inclusivity assessment","I assessed the design against the ladder of inclusive innovation, working through all six levels from intention to post-structural inclusion to check accessibility, stakeholder diversity and who actually benefits."]],"results":["A clickable prototype with a reporting form, a damage-severity graph and resource links"],"next":[],"links":[],"imgs":[["safespace-02.jpg","SafeSpace logo","c"],["safespace-03.jpg","The problem: construction is one of the most hazardous industries"],["safespace-04.jpg","Checklist loops: a short, guided incident report","c"],["safespace-05.jpg","Monthly check-ins: a transparent incident log","c"],["safespace-06.jpg","Damage quantification: ranking incidents by likelihood and consequence","c"],["safespace-07.jpg","Work breakdown structure I built","c"],["safespace-08.jpg","Network diagram used for the critical path analysis","c"],["safespace-09.jpg","Prototype survey: participation by question","c"],["safespace-10.jpg","Prototype survey: answer length by question","c"],["safespace-11.jpg","Ladder of inclusive innovation assessment","c"],["safespace-kelowna.jpg","Downtown Kelowna, where the UBCO tower excavation went wrong"]],"minor":true}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fig=(p,i,cls='')=>`<figure class="ph ${cls} ${p.imgs[i][2]?'fit':''}" data-name="images/${esc(p.imgs[i][0])}"><img src="images/${esc(p.imgs[i][0])}" alt="${esc(p.imgs[i][1])}" loading="lazy" onerror="this.parentNode.classList.add('missing')"></figure>`;
+const list=a=>`<ul class="dots">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+const card=p=>`<a class="card" href="#${p.id}">${p.thumb?`<figure class="ph thumb"><img src="images/${esc(p.thumb)}" alt="${esc(p.title)}" loading="lazy"></figure>`:fig(p,0)}<div class="body">${p.status?`<span class="status">${esc(p.status)}</span>`:''}<h3>${esc(p.title)}</h3><div class="meta">${esc(p.org)} · ${esc(p.when)}</div><div class="rolel">${esc(p.role)}</div><div class="tags">${p.tags.slice(0,4).map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="result">${esc(p.result)}</div><span class="more">${p.status?'See where it stands':'Read the case study'} →</span></div></a>`;
+document.getElementById('cards').innerHTML=P.filter(p=>!p.minor).map(card).join('');
+document.getElementById('minor').innerHTML=P.filter(p=>p.minor).map(p=>`<a class="mcard" href="#${p.id}"><img src="images/${esc(p.thumb||p.imgs[0][0])}" alt="" loading="lazy"><div><b>${esc(p.title)}</b><span>${esc(p.org)} · ${esc(p.when)}</span><span>${esc(p.result)}</span></div><i>→</i></a>`).join('');
+const mf=(p,i)=>`<figure class="mf"><img src="images/${esc(p.imgs[i][0])}" alt="${esc(p.imgs[i][1])}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${esc(p.imgs[i][1])}</figcaption></figure>`;
+let flipN=0;
+const side=(p,html,ix)=>(ix=(ix||[]).filter(i=>p.imgs[i]),ix.length)?`<div class="media${(flipN++%2)?' flip':''}"><div class="mtext">${html}</div><div class="figs">${ix.map(i=>mf(p,i)).join('')}</div></div>`:html;
+const rows=(p,arr,pl)=>`<div class="rev">${arr.map((r,k)=>`<article>${side(p,`<h4><em>${esc(r[0])}</em>${esc(r[1])}</h4><p style="margin:0">${esc(r[2])}</p>`,pl&&pl[k])}</article>`).join('')}</div>`;
+const sec=(h,b)=>b?`<div class="sec"><h3>${h}</h3><div>${b}</div></div>`:'';
+function detail(p){
+ flipN=0;const i=P.indexOf(p),prev=P[(i+P.length-1)%P.length],next=P[(i+1)%P.length];
+ document.getElementById('dbody').innerHTML=`<a class="back" href="#projects">← All projects</a>
+ <div class="dhead"><div><p class="label">${esc(p.org)}</p><h1 style="font-size:clamp(34px,5vw,52px)">${esc(p.title)}</h1><p class="lede" style="margin-top:16px">${esc(p.summary)}</p></div>
+ <dl class="spec"><div><dt>Role</dt><dd>${esc(p.role)}</dd></div><div><dt>Dates</dt><dd>${esc(p.when)}</dd></div><div><dt>Tools</dt><dd>${esc(p.tags.join(', '))}</dd></div><div><dt>Result</dt><dd><b>${esc(p.result)}</b></dd></div></dl></div>
+ ${p.kpis.length?`<div class="kpis">${p.kpis.map(k=>`<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}</div>`:''}
+ <div style="margin:22px 0 8px">${p.heroRow?`<div class="hrow">${p.heroRow.map(h=>`<figure><img src="images/${esc(p.imgs[h[0]][0])}" alt="${esc(p.imgs[h[0]][1])}" loading="lazy"><figcaption><b>${esc(h[1])}</b> ${esc(h[2])}</figcaption></figure>`).join('')}</div>`:fig(p,0)}</div>
+ ${(()=>{const pl=p.place||{};const used=new Set([0,...Object.values(pl).flat(2)]);const rest=p.imgs.map((_,k)=>k).filter(k=>!used.has(k));return `
+ ${sec('The problem',side(p,`<p>${esc(p.problem)}</p>`,pl.problem))}
+ ${p.work?sec('My contributions',rows(p,p.work,pl.work)):sec('My role',side(p,list(p.mine),pl.mine))}
+ ${sec(p.revTitle||(p.id==='ulysses'?'Revision history':'Process'),p.revs.length?rows(p,p.revs,pl.rev):'')}
+ ${p.embed?sec(esc(p.embed.title),`<p style="margin:0 0 14px">${esc(p.embed.text)}</p><div class="embed"><iframe src="${esc(p.embed.src)}" title="${esc(p.embed.title)}" loading="lazy"></iframe></div><p style="margin-top:10px;font-size:14px"><a href="${esc(p.embed.src)}" target="_blank" rel="noopener">Open it full screen ↗</a></p>`):''}
+ ${sec('Results',p.results.length?side(p,list(p.results),pl.results):'')}
+ ${sec('Lessons and next steps',p.next.length?side(p,list(p.next),pl.next):'')}
+ ${sec('Links',p.links.length?list([]).replace('</ul>',p.links.map(l=>`<li><a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a></li>`).join('')+'</ul>'):'')}
+ ${p.video?sec('Video',`<video controls preload="metadata" playsinline poster="images/${esc(p.imgs[0][0])}" style="width:100%;border-radius:10px;background:#000"><source src="images/${esc(p.video)}" type="video/mp4"></video><p style="margin-top:8px;color:var(--mute);font-size:14px">Our final presentation video: CAD walkthrough of each subsystem, then the prototype running.</p>`):''}
+ ${sec('More photos',rest.length?`<div class="gal">${rest.map(k=>mf(p,k)).join('')}</div>`:'')}`})()}
+ <div class="pager"><a class="back" href="#${prev.id}">← ${esc(prev.title)}</a><a class="back" href="#${next.id}">${esc(next.title)} →</a></div>`;
+}
+function route(){
+ const h=location.hash.slice(1),p=P.find(x=>x.id===h);
+ if(p){detail(p);document.body.classList.add('detail');window.scrollTo(0,0)}
+ else{const was=document.body.classList.contains('detail');document.body.classList.remove('detail');if(was&&h){const el=document.getElementById(h);if(el)el.scrollIntoView()}}
+}
+addEventListener('hashchange',route);route();
+const hdr=document.querySelector('header.top'),mb=document.getElementById('menu');
+const setMenu=o=>{hdr.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕':'☰';mb.setAttribute('aria-label',o?'Close menu':'Open menu')};
+mb.addEventListener('click',()=>setMenu(!hdr.classList.contains('open')));
+document.querySelectorAll('#sitenav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+}
+</script>
+</body>
+</html>
