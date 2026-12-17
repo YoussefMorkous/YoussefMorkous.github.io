@@ -353,7 +353,31 @@ body.detail #home{display:none}body.detail #detail{display:block}
 
 <section class="band" id="about"><div class="wrap two">
   <div>
-    <img src="images/me-tvr-lab.jpg" alt="Youssef Morkous with the Ulysses vehicle in the UBC Rocket lab" style="width:min(260px,70%);aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:14px;margin-bottom:22px;display:block">
+    <style>
+    #about .acar{position:relative;width:min(260px,70%);margin-bottom:22px}
+    #about .acar-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px;aspect-ratio:4/5;background:var(--panel)}
+    #about .acar-track::-webkit-scrollbar{display:none}
+    #about .acar img{flex:0 0 100%;width:100%!important;height:100%;aspect-ratio:auto!important;object-fit:cover;border-radius:0!important;margin:0!important;scroll-snap-align:start}
+    #about .acar-btn{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:#111;font:600 18px/1 Inter,sans-serif;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+    #about .acar-prev{left:8px}#about .acar-next{right:8px}
+    #about .acar-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+    #about .acar-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:var(--line);cursor:pointer}
+    #about .acar-dots button.on{background:var(--ink)}
+    </style>
+    <div class="acar" aria-label="Photos of me" role="region">
+      <div class="acar-track"><img src="images/about-02.jpg" alt="Youssef next to a Tesla Optimus robot" style="object-position:72% 40%"><img src="images/about-01.jpg" alt="Youssef with a bird perched on his hand on a ski hill" loading="lazy" style="object-position:50% 35%"><img src="images/about-03.jpg" alt="Youssef holding a fish he caught at night" loading="lazy" style="object-position:50% 40%"><img src="images/about-04.jpg" alt="Youssef snowboarding with friends" loading="lazy" style="object-position:50% 50%"><img src="images/about-05.jpg" alt="Youssef with a cat on a lookout deck at night" loading="lazy" style="object-position:50% 55%"><img src="images/about-06.jpg" alt="Selfie with the Tesla Optimus robot" loading="lazy" style="object-position:50% 50%"></div>
+      <button class="acar-btn acar-prev" aria-label="Previous photo">&#8249;</button><button class="acar-btn acar-next" aria-label="Next photo">&#8250;</button>
+      <div class="acar-dots"></div>
+    </div>
+    <script>
+    (function(){var c=document.querySelector('#about .acar'),t=c.querySelector('.acar-track'),n=t.children.length,d=c.querySelector('.acar-dots');
+    for(var i=0;i<n;i++){var b=document.createElement('button');b.setAttribute('aria-label','Photo '+(i+1));b.onclick=(function(k){return function(){go(k)}})(i);d.appendChild(b)}
+    function cur(){return Math.round(t.scrollLeft/t.clientWidth)}
+    function go(k){t.scrollTo({left:((k+n)%n)*t.clientWidth,behavior:'smooth'})}
+    function mark(){var k=cur();[].forEach.call(d.children,function(b,j){b.className=j==k?'on':''})}
+    c.querySelector('.acar-prev').onclick=function(){go(cur()-1)};c.querySelector('.acar-next').onclick=function(){go(cur()+1)};
+    t.addEventListener('scroll',mark,{passive:true});mark();})();
+    </script>
     <p class="label">About</p>
     <h2>About me</h2>
     <p class="lede" style="margin-top:18px">I like problems where the first version doesn't work. Most of what I know came from finding out why: gears with too much backlash, inserts pulling out under load, one signal wire trying to drive two servos.</p>
