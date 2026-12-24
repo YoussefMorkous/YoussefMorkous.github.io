@@ -308,23 +308,24 @@ body.detail #home{display:none}body.detail #detail{display:block}
 #dbody:is([data-p=clare],[data-p=ulysses]) .gal .mf img{aspect-ratio:4/3;max-height:none;object-fit:contain}
 @media (max-width:900px){#dbody:is([data-p=clare],[data-p=ulysses]) .rev .figs.swipe .mf{flex:0 0 78%}#dbody:is([data-p=clare],[data-p=ulysses]) .rev .figs.swipe .mf:only-child{flex:0 0 100%}}
 #dbody[data-p=ulysses] .rev .mf img:is([src*=exploded],[src*=servo],[src*=cad],[src*="-08"],[src*=frame-after]){object-fit:contain;background:#fff}
-/* course boxes: short text swaps for the full text on hover (mouse) or tap (touch); both share one cell so nothing jumps */
-.courses{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}
-.course{grid-column:span 2;display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
-.course:nth-child(n+4){grid-column:span 3}
+/* course carousel: short text swaps for the full text on hover (mouse) or tap (touch); both share one cell so nothing jumps */
+.chead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:32px 0 12px}.chead .minorh{margin:0}
+.cnav{display:flex;gap:8px}.cnav button{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--ink);font:600 20px/1 Inter,sans-serif;cursor:pointer}.cnav button:disabled{opacity:.35;cursor:default}
+.courses{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:2px}
+.courses::-webkit-scrollbar{display:none}
+.course{flex:0 0 300px;scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;cursor:pointer;transition:border-color .2s}
+.course:focus-visible{outline-offset:-3px}
 .ctop{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.ctop b{font:700 14px Archivo,sans-serif;color:var(--acc-ink)}
-.ctop i{font-style:normal;font-size:13px;padding:3px 9px;border-radius:99px;background:var(--steel)}
-.cname{font:700 20px/1.15 Archivo,sans-serif}
-.cswap{display:grid;flex:1;font-size:15px;line-height:1.55;color:var(--mute)}
+.ctop b{font:700 13px Archivo,sans-serif;color:var(--acc-ink)}
+.ctop i{font-style:normal;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--steel)}
+.cname{font:700 16px/1.2 Archivo,sans-serif}
+.cswap{display:grid;font-size:14px;line-height:1.45;color:var(--mute)}
 .cswap>span{grid-area:1/1;transition:opacity .2s}
+.cshort::after{content:" Read more";font-weight:600;color:var(--acc-ink);white-space:nowrap}
 .clong{opacity:0;visibility:hidden;color:var(--ink)}
-.cmore{font-size:14px;font-weight:600;color:var(--acc-ink)}.cmore::before{content:"Read more"}
-.course.open .cmore::before{content:"Show less"}
 .course.open{border-color:var(--acc)}.course.open .cshort{opacity:0;visibility:hidden}.course.open .clong{opacity:1;visibility:visible}
-@media (hover:hover){.course:hover{border-color:var(--acc);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}.course:hover .cshort{opacity:0;visibility:hidden}.course:hover .clong{opacity:1;visibility:visible}.course:hover .cmore{visibility:hidden}}
-@media (max-width:900px){.courses{grid-template-columns:minmax(0,1fr);gap:12px}.course,.course:nth-child(n+4){grid-column:auto;padding:16px}
- .course:not(.open) .clong,.course.open .cshort{display:none}}
+@media (hover:hover){.course:hover{border-color:var(--acc)}.course:hover .cshort{opacity:0;visibility:hidden}.course:hover .clong{opacity:1;visibility:visible}}
+@media (max-width:700px){.chead{margin:22px 0 10px}.courses{margin:0 -18px;padding:2px 18px;scroll-padding-left:18px}.course{flex-basis:78%}}
 </style>
 </head>
 <body>
@@ -403,15 +404,22 @@ body.detail #home{display:none}body.detail #detail{display:block}
     <div><h3>Electrical and controls</h3><p style="margin:10px 0 12px;color:var(--mute);font-size:15px">An ESP32-S3 control board driving six PWM servo channels on split supplies, IMU sensing over I²C, H-bridge motor drive and IR arrays on the line follower, and troubleshooting hematology analyzers at Sysmex.</p><div class="tags"><span>ESP32 / Arduino</span><span>C / C++</span><span>Python</span><span>MATLAB</span><span>PLC</span><span>PWM motor and servo control</span><span>Sensor integration (IMU, IR, Ultrasonic)</span><span>Power distribution</span><span>Soldering</span><span>Data acquisition</span></div></div>
     <div><h3>Manufacturing and testing</h3><p style="margin:10px 0 12px;color:var(--mute);font-size:15px">Printed and machined parts that fly and get crashed, wind tunnel testing, strain-gauge and accelerometer instrumentation, and image-based shape measurement with OpenCV.</p><div class="tags"><span>FDM (CF-nylon, PETG, TPU)</span><span>SLA resin</span><span>Fusion CAM</span><span>CNC machining</span><span>Lathe</span><span>Waterjet and laser cutting</span><span>Wind tunnel testing</span><span>Strain gauges</span><span>Test fixture design</span><span>OpenCV</span></div></div>
   </div>
-  <h3 class="minorh" id="courses">Relevant courses and training</h3>
+  <div class="chead"><h3 class="minorh" id="courses">Relevant courses and training</h3><div class="cnav"><button type="button" aria-label="Previous courses">&#8249;</button><button type="button" aria-label="More courses">&#8250;</button></div></div>
   <div class="courses">
-    <button type="button" class="course" aria-expanded="false"><span class="ctop"><b>MECH 325</b><i>Fall 2026</i></span><span class="cname">Machine Design</span><span class="cswap"><span class="cshort">Choosing and sizing the parts that make a machine work.</span><span class="clong">Gears, belts, chains, bearings, shafts, bolted joints, power screws and springs, checked for safety factor and life. It also covered fluid power, a PLC ladder logic lab and a team design project. Texts: Shigley and Mott.</span></span><span class="cmore" aria-hidden="true"></span></button>
-    <button type="button" class="course" aria-expanded="false"><span class="ctop"><b>ELEC 341</b><i>Starts Jan 2027</i></span><span class="cname">Systems and Control</span><span class="cswap"><span class="cshort">Modelling dynamic systems and designing feedback controllers.</span><span class="clong">Laplace transforms, block diagrams and state-space models of electrical, mechanical and motor systems. Stability with root locus, Bode and Nyquist plots, then PID controller design.</span></span><span class="cmore" aria-hidden="true"></span></button>
-    <button type="button" class="course" aria-expanded="false"><span class="ctop"><b>ELEC 344</b><i>Starts Jan 2027</i></span><span class="cname">Applied Electronics and Electromechanics</span><span class="cswap"><span class="cshort">Power electronics, electric motors and the drives that run them.</span><span class="clong">Semiconductors, analog circuits and power electronics, then magnetic circuits, force and torque production, and torque-speed curves for DC, induction, synchronous and stepper motors.</span></span><span class="cmore" aria-hidden="true"></span></button>
-    <button type="button" class="course" aria-expanded="false"><span class="ctop"><b>UBC Rocket</b><i>Training</i></span><span class="cname">CNC Training</span><span class="cswap"><span class="cshort">Going from a CAD model to CNC toolpaths in Fusion CAM.</span><span class="clong">I used Fusion CAM to set up toolpaths as part of the team's CNC training. Next, I'll machine my own Clare Lab parts on the CNC and lathe, using GD&amp;T on the drawings.</span></span><span class="cmore" aria-hidden="true"></span></button>
-    <button type="button" class="course" aria-expanded="false"><span class="ctop"><b>PHAS SMS</b><i>Upcoming</i></span><span class="cname">Student Machine Shop Course</span><span class="cswap"><span class="cshort">Hands-on machining with UBC Physics &amp; Astronomy.</span><span class="clong">Ten sessions on the lathe, mill, drill press and waterjet: measuring, reading drawings, facing, turning, threading, edge finding and milling, ending with a full machined project.</span></span><span class="cmore" aria-hidden="true"></span></button>
+    <button type="button" class="course" aria-expanded="false"><span class="ctop"><b>MECH 325</b><i>Fall 2026</i></span><span class="cname">Machine Design</span><span class="cswap"><span class="cshort">Gears, bearings, shafts, hydraulics and more.</span><span class="clong">Gears, flexible drives, pneumatics, hydraulics, bearings, shafts, fasteners and linear drives.</span></span></button>
+    <button type="button" class="course" aria-expanded="false"><span class="ctop"><b>ELEC 341</b><i>Starts Jan 2027</i></span><span class="cname">Systems and Control</span><span class="cswap"><span class="cshort">System modelling and feedback controllers.</span><span class="clong">Laplace transforms, block diagrams, state space, root locus, Bode and Nyquist plots, PID control.</span></span></button>
+    <button type="button" class="course" aria-expanded="false"><span class="ctop"><b>ELEC 344</b><i>Starts Jan 2027</i></span><span class="cname">Applied Electronics and Electromechanics</span><span class="cswap"><span class="cshort">Power electronics, motors and drives.</span><span class="clong">Power electronics, magnetic circuits, DC, induction, synchronous and stepper motors.</span></span></button>
+    <button type="button" class="course" aria-expanded="false"><span class="ctop"><b>UBC Rocket</b><i>Training</i></span><span class="cname">CNC Training</span><span class="cswap"><span class="cshort">CAD model to toolpaths in Fusion CAM.</span><span class="clong">Toolpaths in Fusion CAM. Next, I'll machine my own Clare Lab parts on the CNC and lathe.</span></span></button>
+    <button type="button" class="course" aria-expanded="false"><span class="ctop"><b>PHAS SMS</b><i>Upcoming</i></span><span class="cname">Student Machine Shop Course</span><span class="cswap"><span class="cshort">Hands-on machining at UBC Physics &amp; Astronomy.</span><span class="clong">Lathe, mill, drill press and waterjet: facing, turning, threading, edge finding and milling.</span></span></button>
   </div>
-  <script>document.querySelectorAll('.course').forEach(function(c){c.addEventListener('click',function(){c.setAttribute('aria-expanded',c.classList.toggle('open'))})})</script>
+  <script>
+  (function(){var t=document.querySelector('.courses'),b=document.querySelectorAll('.cnav button');
+  function step(d){t.scrollBy({left:d*(t.children[1].offsetLeft-t.children[0].offsetLeft),behavior:'smooth'})}
+  function mark(){b[0].disabled=t.scrollLeft<4;b[1].disabled=t.scrollLeft+t.clientWidth>t.scrollWidth-4}
+  b[0].onclick=function(){step(-1)};b[1].onclick=function(){step(1)};
+  t.addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+  [].forEach.call(t.children,function(c){c.addEventListener('click',function(){c.setAttribute('aria-expanded',c.classList.toggle('open'))})})})();
+  </script>
 </div></section>
 
 <section class="band" id="about"><div class="wrap two">
