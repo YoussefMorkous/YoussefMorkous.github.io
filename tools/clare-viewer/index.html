@@ -7,24 +7,24 @@
 #stage{position:relative;flex:1;min-height:0;overflow:hidden}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}#c:active{cursor:grabbing}
 button{font:500 14px Inter,sans-serif;color:var(--mute);height:44px;padding:0;background:none;border:0;cursor:pointer;white-space:nowrap}button:hover{color:var(--ink)}button:disabled{opacity:.35;cursor:default}
-#play{width:44px;text-align:left}button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#play{width:44px;text-align:left}#sp{min-width:44px;border:1px solid var(--line);border-radius:6px;height:32px;color:var(--ink)}button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 #dock{display:flex;align-items:center;justify-content:space-between;gap:0 24px;padding:4px 18px;border-top:1px solid var(--line);min-height:53px}
 #tabs,.grp{display:flex;align-items:center;gap:22px}#tabs button.on{color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
 label{display:flex;align-items:center;gap:12px;color:var(--mute)}input[type=range]{width:180px;height:44px;accent-color:var(--ink);cursor:pointer}
-#fade{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none}#zoom{position:absolute;right:10px;top:8px;display:flex;gap:2px;background:var(--bg);border-radius:8px}#zoom button{width:44px;font-size:20px}#zoom #reset{font-size:14px;width:auto;padding:0 8px}.picked #steps,.picked #note{visibility:hidden}#card,#steps,#note{position:absolute;left:18px;bottom:14px;max-width:340px;color:var(--mute)}#card{opacity:0;pointer-events:none}#card.on{opacity:1}b{display:block;font-weight:600;color:var(--ink)}
+#names{position:absolute;inset:0;overflow:hidden;pointer-events:none}.tag span{position:absolute;left:0;top:0;font-weight:600;font-size:14px;line-height:22px;padding:0 6px;background:var(--bg);border-radius:4px;white-space:nowrap}.tag i{position:absolute;left:0;top:0;width:1px;background:var(--ink);opacity:.7;transform-origin:0 0}#fade{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none}#zoom{position:absolute;right:10px;top:8px;display:flex;gap:2px;background:var(--bg);border-radius:8px}#zoom button{width:44px;font-size:20px}#zoom #reset{font-size:14px;width:auto;padding:0 8px}.picked #steps,.picked #note{visibility:hidden}#card,#steps,#note{position:absolute;left:18px;bottom:14px;max-width:340px;color:var(--mute)}#card{opacity:0;pointer-events:none}#card.on{opacity:1}b{display:block;font-weight:600;color:var(--ink)}
 [hidden],body:not([data-m=build]) .b,body:not([data-m=robot]) .r,body[data-m=build] .x,body[data-m=robot] .x,body[data-m=robot] .grp{display:none!important}
 #load{position:absolute;inset:0;display:grid;place-content:center;gap:12px;justify-items:center;text-align:center;padding:20px;background:var(--bg);color:var(--mute)}#load.off{display:none}#bar{width:160px;height:2px;background:var(--line)}#bar i{display:block;height:2px;width:4%;background:var(--ink)}
-@media (max-width:700px){#dock{flex-direction:column;align-items:stretch;padding:2px 14px 6px}#tabs{justify-content:space-between;gap:8px}.grp{justify-content:space-between;min-height:44px}label{width:100%}input[type=range]{flex:1;width:auto}#fade{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none}#zoom{position:absolute;right:10px;top:8px;display:flex;gap:2px;background:var(--bg);border-radius:8px}#zoom button{width:44px;font-size:20px}#zoom #reset{font-size:14px;width:auto;padding:0 8px}.picked #steps,.picked #note{visibility:hidden}#card,#steps,#note{left:14px;right:14px}}
+@media (max-width:700px){#dock{flex-direction:column;align-items:stretch;padding:2px 14px 6px}#tabs{justify-content:space-between;gap:8px}.grp{justify-content:space-between;min-height:44px}label{width:100%}input[type=range]{flex:1;width:auto}#card,#steps,#note{left:14px;right:14px}}
 </style></head>
 <body data-m="build">
 <div id="stage"><canvas id="c" aria-label="3D model of the drilling tool. Drag to rotate."></canvas>
-<div id="fade"></div>
+<div id="names" aria-hidden="true"></div><div id="fade"></div>
 <div id="steps" class="b"><b id="st"></b><span id="sd"></span></div>
 <div id="note" class="r">Mock-up on the lab's Elite Robots CS620.</div>
 <div id="card"><b id="cn"></b><span id="cd"></span></div>
 <div id="zoom"><button id="reset" type="button">Reset</button><button id="zo" type="button" aria-label="Zoom out">&minus;</button><button id="zi" type="button" aria-label="Zoom in">+</button></div>
 <div id="load"><span>Loading the 3D model</span><div id="bar"><i></i></div></div></div>
 <div id="dock"><div id="tabs" role="tablist" aria-label="Views"><button type="button" role="tab" data-m="build">Assembly</button><button type="button" role="tab" data-m="tool">Full tool</button><button type="button" role="tab" data-m="wheel">Wheel unit</button><button type="button" role="tab" data-m="robot">On robot</button></div>
-<div class="grp"><label class="x">Explode <input id="ex" type="range" min="0" max="100" value="0" aria-label="Explode the assembly"></label><button id="play" type="button" class="b">Pause</button><input id="tl" class="b" type="range" min="0" max="74" step="any" value="0" aria-label="Position in the animation"></div></div>
+<div class="grp"><label class="x">Explode <input id="ex" type="range" min="0" max="100" value="0" aria-label="Explode the assembly"></label><button id="play" type="button" class="b">Pause</button><input id="tl" class="b" type="range" min="-6" max="74" step="any" value="-6" aria-label="Position in the animation"><button id="sp" type="button" class="b" aria-label="Playback speed" title="Playback speed">1×</button></div></div>
 <script>addEventListener('error',()=>{if(!document.body.dataset.ready)document.querySelector('#load span').textContent='This browser can\'t show the 3D model. The pictures below show the same tool.'},true)</script>
 <script type="module" src="unchatter.js"></script></body></html>
