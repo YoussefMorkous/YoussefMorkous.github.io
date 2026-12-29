@@ -5,6 +5,7 @@ A static site with no build step. Upload the whole folder (`index.html`, `images
 - `index.html`: the full site. Project write-ups live in the `const P=[...]` array near the bottom.
 - `images/`: every photo, logo and render.
 - `tools/leg-lab.html`: the Landing Leg Lab tool embedded on the Ulysses page.
+- `tools/clare-viewer/`: the 3D viewer embedded on the Clare Lab page.
 
 ## Option A: GitHub Pages (free)
 
