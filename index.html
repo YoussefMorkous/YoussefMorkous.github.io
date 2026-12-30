@@ -87,6 +87,7 @@ figure figcaption{font-size:14px;color:var(--mute);padding:8px 2px 0}
 .xp article{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
 .xp .when{font-size:15px;color:var(--mute);white-space:nowrap}
 .xp h3 small{display:block;font:500 15px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.xp h4{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin:18px 0 0;font:600 15px Inter,sans-serif}.xp h4 span{font-weight:400;color:var(--mute)}
 ul.dots{margin:10px 0 0;padding-left:18px}ul.dots li{margin:4px 0;max-width:72ch}ul.dots li::marker{color:var(--mute)}
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
@@ -397,11 +398,12 @@ body.detail #home{display:none}body.detail #detail{display:block}
       <li>Lead a mechanical team of 10: priorities, design reviews and work with other sub-teams.</li>
       <li>Started a testing team, then directed a frame redesign to fix the cracks it found.</li></ul>
       <p style="margin:12px 0 0"><a href="#ulysses">Read the case study →</a></p></div></article>
-    <article><div class="when"><span class="xlogo"><img src="images/logo-sysmex.png" alt="Sysmex logo"></span>Jun 2026 – Sep 2026</div><div><h3>Project and Operations Intern II<small>Sysmex Canada Inc.</small></h3><ul class="dots">
+    <article><div class="when"><span class="xlogo"><img src="images/logo-sysmex.png" alt="Sysmex logo"></span>Summers 2025 and 2026</div><div><h3>Project and Operations Intern<small>Sysmex Canada Inc., two summer internships</small></h3>
+      <h4>Second summer, Intern II<span>Jun 2026 – Sep 2026</span></h4><ul class="dots">
       <li>Troubleshot and maintained 15 hematology analyzers.</li>
       <li>Built an Excel system that tracks 250+ analyzers at 68 hospital sites.</li>
-      <li>Led 20 analyzer projects across 4 provinces.</li></ul></div></article>
-    <article><div class="when"><span class="xlogo"><img src="images/logo-sysmex.png" alt="Sysmex logo"></span>Jun 2025 – Sep 2025</div><div><h3>Project and Operations Intern<small>Sysmex Canada Inc.</small></h3><ul class="dots">
+      <li>Led 20 analyzer projects across 4 provinces.</li></ul>
+      <h4>First summer, Intern<span>Jun 2025 – Sep 2025</span></h4><ul class="dots">
       <li>Repaired and calibrated 17+ hematology analyzers.</li>
       <li>Led 4 analyzer installations across 2 provinces.</li>
       <li>Audited records for 100+ pocH-100i analyzers.</li></ul></div></article>
@@ -564,7 +566,7 @@ function enhance(){
  document.querySelectorAll('.pcar').forEach(c=>{const t=c.querySelector('.pcar-track'),n=t.children.length,d=c.querySelector('.pcar-dots');d.innerHTML=Array.from({length:n},(_,i)=>`<button type="button" aria-label="Picture ${i+1}"></button>`).join('');const cur=()=>Math.round(t.scrollLeft/t.clientWidth);const go=i=>t.scrollTo({left:((i+n)%n)*t.clientWidth,behavior:'smooth'});const upd=()=>{const k=cur();d.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===k))};t.addEventListener('scroll',upd,{passive:true});d.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>go(j));c.querySelector('.pcar-prev').onclick=()=>go(cur()-1);c.querySelector('.pcar-next').onclick=()=>go(cur()+1);upd()});
  {const d=document.querySelector('.dhead'),t=d&&d.querySelector('.lede');if(t&&t.textContent.length>320){d.classList.add('clamp');const b=document.createElement('button');b.className='rmore';b.type='button';b.textContent='Read more';b.onclick=()=>{const o=d.classList.toggle('clamp');b.textContent=o?'Read more':'Show less'};t.after(b)}}
 }
-document.querySelectorAll('.xp article').forEach(a=>{const ul=a.querySelector('ul.dots');if(!ul)return;const b=document.createElement('button');b.className='xtoggle';b.type='button';b.textContent='Show more ▾';b.setAttribute('aria-expanded','false');b.onclick=()=>{const o=a.classList.toggle('open');b.textContent=o?'Show less ▴':'Show more ▾';b.setAttribute('aria-expanded',o)};ul.after(b)});
+document.querySelectorAll('.xp article').forEach(a=>{const ul=[...a.querySelectorAll('ul.dots')].pop();if(!ul)return;const b=document.createElement('button');b.className='xtoggle';b.type='button';b.textContent='Show more ▾';b.setAttribute('aria-expanded','false');b.onclick=()=>{const o=a.classList.toggle('open');b.textContent=o?'Show less ▴':'Show more ▾';b.setAttribute('aria-expanded',o)};ul.after(b)});
 const home=document.title;
 function route(){
  const h=location.hash.slice(1),p=P.find(x=>x.id===h);
