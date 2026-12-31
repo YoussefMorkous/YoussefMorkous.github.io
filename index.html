@@ -343,7 +343,8 @@ body.detail #home{display:none}body.detail #detail{display:block}
 .course.open{border-color:var(--ink)}.course.open .cshort{opacity:0;visibility:hidden}.course.open .clong{opacity:1;visibility:visible}
 @media (hover:hover){.course:hover{border-color:var(--ink)}.course:hover .cshort{opacity:0;visibility:hidden}.course:hover .clong{opacity:1;visibility:visible}}
 @media (max-width:700px){.chead{margin:22px 0 10px}.courses{margin:0 -18px;padding:2px 18px;scroll-padding-left:18px}.course{flex-basis:78%}}
-@media (max-width:900px){.sheet{aspect-ratio:4/3;max-width:560px}}
+.hero .sheet{aspect-ratio:1/1}.hero .sheet img{object-position:76% 50%}
+@media (max-width:900px){.sheet,.hero .sheet{aspect-ratio:4/3;max-width:560px}}
 #cards .thumb img:is([src*=robot-gs],[src*=clare-sw]){object-fit:cover;object-position:50% 58%}
 .more{margin-top:6px}.more summary{display:inline-block;padding:8px 0;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style:none}.more summary::-webkit-details-marker{display:none}.more summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
 #dbody[data-p=clare] .rev .mf img[src*=unchatter]{aspect-ratio:4/3}
@@ -415,8 +416,8 @@ body.detail #home{display:none}body.detail #detail{display:block}
     </dl>
   </div>
   <figure class="lead">
-    <div class="sheet"><img src="images/me-tvr-lab.jpg" width="1162" height="1600" fetchpriority="high" alt="Youssef standing beside Ulysses, a thrust-vectoring test vehicle, in the UBC Rocket lab"></div>
-    <figcaption>With Ulysses in the UBC Rocket lab, February 2026</figcaption>
+    <div class="sheet"><img src="images/me-optimus.jpg" width="1600" height="1200" fetchpriority="high" alt="Youssef holding both hands up next to a Tesla Optimus robot"></div>
+    <figcaption>With a Tesla Optimus robot</figcaption>
   </figure>
 </div></section>
 
@@ -588,7 +589,7 @@ body.detail #home{display:none}body.detail #detail{display:block}
     #about .acar-dots button.on{background:var(--ink)}
     </style>
     <div class="acar" aria-label="Photos of me" role="region">
-      <div class="acar-track"><img src="images/about-02.jpg" alt="Youssef next to a Tesla Optimus robot" style="object-position:72% 40%"><img src="images/me-intro.jpg" alt="Youssef smiling by the water at night" loading="lazy" style="object-position:60% 45%"><img src="images/about-01.jpg" alt="Youssef with a bird perched on his hand on a ski hill" loading="lazy" style="object-position:50% 35%"><img src="images/about-03.jpg" alt="Youssef holding a fish he caught at night" loading="lazy" style="object-position:50% 40%"><img src="images/about-04.jpg" alt="Youssef snowboarding with friends" loading="lazy" style="object-position:50% 50%"><img src="images/about-05.jpg" alt="Youssef with a cat on a lookout deck at night" loading="lazy" style="object-position:50% 55%"><img src="images/about-06.jpg" alt="Selfie with the Tesla Optimus robot" loading="lazy" style="object-position:50% 50%"></div>
+      <div class="acar-track"><img src="images/me-tvr-lab.jpg" alt="Youssef standing beside Ulysses, a thrust-vectoring test vehicle, in the UBC Rocket lab" loading="lazy" style="object-position:50% 48%"><img src="images/me-intro.jpg" alt="Youssef smiling by the water at night" loading="lazy" style="object-position:60% 45%"><img src="images/about-01.jpg" alt="Youssef with a bird perched on his hand on a ski hill" loading="lazy" style="object-position:50% 35%"><img src="images/about-03.jpg" alt="Youssef holding a fish he caught at night" loading="lazy" style="object-position:50% 40%"><img src="images/about-04.jpg" alt="Youssef snowboarding with friends" loading="lazy" style="object-position:50% 50%"><img src="images/about-05.jpg" alt="Youssef with a cat on a lookout deck at night" loading="lazy" style="object-position:50% 55%"><img src="images/about-06.jpg" alt="Selfie with the Tesla Optimus robot" loading="lazy" style="object-position:50% 50%"></div>
       <button class="acar-btn acar-prev" aria-label="Previous photo">&#8249;</button><button class="acar-btn acar-next" aria-label="Next photo">&#8250;</button>
       <div class="acar-dots"></div>
     </div>
