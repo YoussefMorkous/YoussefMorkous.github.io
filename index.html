@@ -356,7 +356,7 @@ body.detail #home{display:none}body.detail #detail{display:block}
     <p class="say">I design mechanisms, build them and fix what breaks.</p>
     <p class="lede">Third-year Integrated Engineering student at UBC, specializing in mechanical and electrical.</p>
     <p class="seek">Looking for an 8-month co-op starting May 2027.</p>
-    <div class="off-h" id="interests"><span id="interests-l">Outside engineering:</span>
+    <div class="off-h" id="interests"><span id="interests-l">Interests:</span>
       <div><ul aria-labelledby="interests-l">
         <li><i aria-hidden="true">⛷️</i>Skiing</li>
         <li><i aria-hidden="true">🏔️</i>Hiking</li>
@@ -369,11 +369,11 @@ body.detail #home{display:none}body.detail #detail{display:block}
     (function(){var b=document.querySelector('#interests>div'),u=b.firstElementChild,n=u.children.length,i=0,hold=false;
     if(n<2||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
     var c=u.firstElementChild.cloneNode(true);c.setAttribute('aria-hidden','true');u.appendChild(c);b.className='roll';
-    function put(k,t){u.style.transition=t?'transform .55s cubic-bezier(.3,.9,.3,1)':'none';u.style.transform='translateY('+(-44*k)+'px)'}
+    function put(k,t){u.style.transition=t?'transform .45s cubic-bezier(.3,.9,.3,1)':'none';u.style.transform='translateY('+(-44*k)+'px)'}
     b.onmouseenter=function(){hold=true};b.onmouseleave=function(){hold=false};
     setInterval(function(){if(hold||document.hidden)return;
       if(i==n){i=0;put(0,false);u.getBoundingClientRect()}
-      put(++i,true)},2200)})();
+      put(++i,true)},1600)})();
     </script>
     <div class="cta">
       <a class="btn solid" href="#projects">See projects</a>
