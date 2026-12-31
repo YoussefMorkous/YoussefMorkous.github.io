@@ -90,20 +90,19 @@ figure figcaption{font-size:14px;color:var(--mute);padding:8px 2px 0}
 .xp h4{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin:18px 0 0;font:600 15px Inter,sans-serif}.xp h4 span{font-weight:400;color:var(--mute)}
 ul.dots{margin:10px 0 0;padding-left:18px}ul.dots li{margin:4px 0;max-width:72ch}ul.dots li::marker{color:var(--mute)}
 /* skills */
-.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.skills>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
-/* skills logo strip: one ruled row like a title block, drifts on its own, drag or arrows to move it */
+/* skills: three ruled rows like a title block, logos and drawn icons mixed. Middle row runs the other way. Drag a row, or use the buttons for all three */
 .lhead{align-items:center;flex-wrap:nowrap}.lnav{display:flex;gap:8px}.lnav button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--ink);font:600 20px/1 Inter,sans-serif;cursor:pointer}.lnav svg{width:12px;height:12px;fill:currentColor}.lnav .go,.lnav .off .st{display:none}.lnav .off .go{display:block}
-.logos{overflow-x:auto;scrollbar-width:none;margin:0 0 24px;border:1px solid var(--ink);border-radius:4px;background:var(--panel)}.logos::-webkit-scrollbar{display:none}
-.logos.js{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.logos.drag{cursor:grabbing}
+.logos{border:1px solid var(--ink);border-radius:4px;background:var(--panel);overflow:hidden}
+.lrow{overflow-x:auto;scrollbar-width:none}.lrow::-webkit-scrollbar{display:none}.lrow+.lrow{border-top:1px solid var(--line)}
+.logos.js .lrow{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.logos.js .lrow.drag{cursor:grabbing}
 .ltrack{display:flex;width:max-content}.logos.js .ltrack{will-change:transform}
 .ltrack ul{display:flex;margin:0;padding:0;list-style:none}
-.ltrack li{flex:none;width:136px;padding:20px 10px 14px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;font-size:14px;font-weight:500;line-height:1.25}
-.ltrack li>span{min-height:2.5em;display:grid;align-content:center;text-wrap:balance}.ltrack small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
-.ltrack :is(img,svg){display:block;width:44px;height:44px;object-fit:contain;pointer-events:none}
+.ltrack li{flex:none;height:84px;padding:0 26px 0 22px;border-right:1px solid var(--line);display:flex;align-items:center;gap:14px;font-size:15px;font-weight:500;line-height:1.3;white-space:nowrap}
+.ltrack small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.ltrack :is(img,svg){display:block;flex:none;width:42px;height:42px;object-fit:contain;pointer-events:none}
 .ic{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ic .f{fill:var(--steel)}.ic .t{stroke-width:1.3}.ic .k{fill:var(--ink)}.ic text{font:600 10px Archivo,sans-serif;fill:var(--ink);stroke:none;text-anchor:middle}
 .lp{fill:light-dark(#423a90,#8d86dd)}.lg{fill:light-dark(#3d4647,#c3cacb)}.lk{fill:light-dark(#000,#fff)}
-@media (max-width:700px){.logos{margin:0 -18px 20px;border-left:0;border-right:0;border-radius:0}.ltrack li{width:112px;padding:16px 8px 10px;gap:8px;font-size:13px}.ltrack :is(img,svg){width:38px;height:38px}}
+@media (max-width:700px){.logos{margin:0 -18px;border-left:0;border-right:0;border-radius:0}.ltrack li{height:72px;padding:0 18px 0 16px;gap:11px;font-size:14px}.ltrack :is(img,svg){width:36px;height:36px}}
 .abt{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;margin-top:20px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 /* contact */
@@ -138,7 +137,7 @@ body.detail #home{display:none}body.detail #detail{display:block}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:8px}
 .gal figure{margin:0}.gal .ph{border-radius:8px}
 .pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:28px;border-top:1px solid var(--ink);margin-top:20px}
-@media (max-width:900px){.hero,.dhead,.two{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}.sheet{max-height:none}}
+@media (max-width:900px){.hero,.dhead,.two{grid-template-columns:minmax(0,1fr)}.sheet{max-height:none}}
 #menu{display:none}
 @media (max-width:600px){
  body{font-size:16px;line-height:1.65}
@@ -162,7 +161,6 @@ body.detail #home{display:none}body.detail #detail{display:block}
  .card .body{padding:20px;gap:10px}
  .xp article{grid-template-columns:minmax(0,1fr);gap:6px;padding:26px 0}
  ul.dots{padding-left:20px}ul.dots li{margin:8px 0}
- .skills{gap:16px}.skills>div{padding:20px}
  .two{gap:40px}
  .dhead{gap:24px}
  .spec div{grid-template-columns:84px minmax(0,1fr)}.spec dt,.spec dd{padding:11px 12px}
@@ -224,8 +222,6 @@ body.detail #home{display:none}body.detail #detail{display:block}
  #cards .card .body{padding:14px 16px 16px;gap:6px}
  #cards .card h3{font-size:18px}
  #cards .card .meta,.card .rolel{font-size:13px}
- .skills>div{flex-basis:86%;padding:16px}
- .skills>div p{font-size:14px!important;margin:6px 0 10px!important}
  .minorh{margin:22px 0 10px}
  /* experience: compact rows, details on tap */
  .xp article{grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0}
@@ -424,64 +420,74 @@ body.detail #home{display:none}body.detail #detail{display:block}
 
 <section class="band alt" id="skills"><div class="wrap">
   <div class="head lhead"><h2>Skills</h2><div class="lnav"><button type="button" aria-label="Previous skills">&#8249;</button><button type="button" aria-label="Pause the moving skills"><svg class="st" viewBox="0 0 12 12"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="go" viewBox="0 0 12 12"><path d="M3 1l8 5-8 5z"/></svg></button><button type="button" aria-label="More skills">&#8250;</button></div></div>
-  <div class="logos" role="region" aria-label="Software and skills"><div class="ltrack"><ul>
-    <li><svg viewBox="38.59 129.00 240.82 233.99" aria-hidden="true"><g transform="translate(0.000000,600.000000) scale(0.100000,-0.100000)" class="lp" stroke="none"> <path class="lp" d="M959 3585 c-164 -24 -289 -64 -289 -94 0 -24 42 -29 280 -34 477 -12 583 -66 509 -261 -73 -198 -305 -414 -604 -564 -245 -122 -235 -65 91 503 111 194 73 260 -58 103 -138 -165 -527 -833 -500 -860 50 -50 602 168 858 339 333 221 558 578 460 728 -77 118 -437 185 -747 140z"/> </g> <g transform="translate(0.000000,600.000000) scale(0.100000,-0.100000)" fill="#DF9F38" stroke="none"> <path fill="#DF9F38" d="M2225 3909 c-189 -24 -324 -99 -345 -194 -20 -91 28 -179 222 -407 333 -389 361 -460 196 -502 -85 -22 -422 -45 -658 -46 -219 -1 -138 -69 126 -106 359 -51 684 -12 806 95 127 111 83 227 -242 631 -218 271 -240 311 -187 344 58 38 235 61 486 65 146 2 178 10 161 40 -30 57 -367 104 -565 80z"/> </g> <g transform="translate(0.000000,600.000000) scale(0.100000,-0.100000)" fill="#C9222F" stroke="none"> <path fill="#C9222F" d="M1415 4690 c-279 -50 -277 -106 4 -109 280 -3 443 -32 495 -89 89 -100 -136 -386 -565 -717 -88 -68 -60 -69 87 -5 530 231 866 657 661 837 -104 91 -423 130 -682 83z"/> </g></svg><span>SolidWorks</span></li>
-    <li><svg viewBox="0 0 128 128" aria-hidden="true"><path fill="#ffb71b" d="M46.883 8.313 0 119.679h32.013L77.153 8.313z"/><path class="lk" d="M82.593 11.824 67.42 49.262l28.545 70.425H128z"/></svg><span>Ansys</span></li>
-    <li><img src="images/skills/fusion.svg" alt="" width="40" height="40"><span>Fusion</span></li>
-    <li><svg viewBox="380.1 179.5 258.9 298.6" aria-hidden="true"><g> </g> <polygon fill="#40aa1d" points="558.7 208.2 508.9 179.5 380.1 253.9 380.1 320.5 431.2 350.8 431.2 282 558.7 208.2"/> <polygon fill="#40aa1d" points="380.1 342.4 380.1 403.4 509.6 478.1 566.3 445.5 566.3 382.9 508.9 420.3 380.1 342.4"/> <polygon fill="#40aa1d" points="585.5 285.3 525.3 250.6 578.5 219.7 639 254.3 639 403.4 585.4 434.3 585.5 285.3"/> <polygon class="lg" points="528.6 274.2 506.8 261.6 450.2 294.3 450.2 323.5 472.5 336.7 472.5 306.7 528.6 274.2"/> <polygon class="lg" points="450.2 335.3 450.2 362 508.9 397.3 533.1 382.4 533.1 355.6 508.9 371 450.2 335.3"/> <polygon class="lg" points="542.8 309.7 516 294.2 539.5 280.5 566.3 295.9 566.3 361.4 542.8 376.2 542.8 309.7"/></svg><span>Onshape</span></li>
-    <li><img src="images/skills/bambu.svg" alt="" width="40" height="40"><span>Bambu Lab</span></li>
-    <li><img src="images/skills/arduino.svg" alt="" width="40" height="40"><span>Arduino</span></li>
-    <li><img src="images/skills/espressif.svg" alt="" width="40" height="40"><span>ESP32</span></li>
-    <li><img src="images/skills/cplusplus.svg" alt="" width="40" height="40"><span>C / C++</span></li>
-    <li><img src="images/skills/python.svg" alt="" width="40" height="40"><span>Python</span></li>
-    <li><img src="images/skills/opencv.svg" alt="" width="40" height="40"><span>OpenCV</span></li>
-    <li><img src="images/skills/excel.svg" alt="" width="40" height="40"><span>Excel</span></li>
-    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M7 6h11v23h23v12H7z"/><path class="t" d="M7 18h11M7 29h11v12M30 29v12M7 6l11 12M7 18l11 11M7 29l11 12M18 29l12 12M30 29l11 12"/><path d="M36 7v16M31.500 18.500 36 23l4.500-4.500"/></svg><span>FEA</span></li>
-    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M9 25c2-7 14-9 32 3-13 3-31 4-32-3z"/><path d="M3 17c9 0 11-7 21-6s13 6 21 6"/><path class="t" d="M3 9c9 0 12-4 21-4s13 3 21 3M3 35c12 3 27 2 42 0M3 42c13 2 28 1 42 0"/></svg><span>CFD</span></li>
-    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M2 15h44v18H2z"/><path d="M16 15v18M34 15v18"/><circle cx="9" cy="24" r="3.200"/><path class="t" d="M9 18.500v11M3.500 24h11"/><text x="25" y="27.600">0.1</text><text x="40" y="27.600">A</text></svg><span>GD&amp;T</span></li>
-    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M28.7 17.1L32.4 17.7L32.4 20.3L28.7 20.9L28.0 23.5L30.8 26.0L29.4 28.2L25.9 26.7L23.9 28.4L24.9 32.1L22.5 33.1L20.5 30.0L17.8 30.4L16.6 34.0L14.1 33.6L14.0 29.9L11.6 28.7L8.7 31.1L6.7 29.5L8.7 26.3L7.2 24.0L3.5 24.4L2.8 22.0L6.2 20.4L6.2 17.6L2.8 16.0L3.5 13.6L7.2 14.0L8.7 11.7L6.7 8.5L8.7 6.9L11.6 9.3L14.0 8.1L14.1 4.4L16.6 4.0L17.8 7.6L20.5 8.0L22.5 4.9L24.9 5.9L23.9 9.6L25.9 11.3L29.4 9.8L30.8 12.0L28.0 14.5Z"/><circle cx="17.5" cy="19" r="4.500"/><path class="f" d="M29.9 32.0L27.4 29.4L29.2 27.3L32.2 29.3L34.6 28.2L35.1 24.7L37.9 24.7L38.2 28.3L40.5 29.5L43.6 27.7L45.3 29.9L42.7 32.4L43.2 34.9L46.5 36.2L45.8 38.9L42.3 38.4L40.6 40.4L41.7 43.8L39.1 45.0L37.3 41.9L34.7 41.8L32.7 44.8L30.2 43.5L31.5 40.2L29.9 38.1L26.4 38.4L25.8 35.7L29.2 34.6Z"/><circle cx="36.2" cy="35" r="2.600"/></svg><span>Gear design</span></li>
-    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M4 7h40v34H4z"/><path d="M26 41v-9h18M35 32v9"/><circle cx="17" cy="21" r="7.500"/><circle cx="17" cy="21" r="2.500"/><path class="t" d="M17 10.500v21M6.500 21h21M33 13.500h7M33 18h7M33 22.500h5"/></svg><span>Engineering drawings</span></li>
-    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M15 3h18v7l-4 5H19l-4-5z"/><path d="M15 10h18M20 15v17h8V15"/><path class="t" d="m20 23 8-5M20 29l8-5M22.500 32l5.500-3.300"/><path class="f" d="M4 27h11v10h18V27h11v17H4z"/></svg><span>CNC <small>in training</small></span></li>
-    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M4 5h9v30H4z"/><path class="f" d="M13 9h6v6h-6zM13 25h6v6h-6z"/><path d="M13 15h16v10H13M29 17h14v6H29"/><path class="t" d="M2 20h44"/><path class="f" d="m32 27 6 4v13h-8V31z"/></svg><span>Lathe <small>in training</small></span></li>
-    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M17 3h14v9l-4 7h-6l-4-7z"/><path d="M17 12h14M24 19v25"/><path class="f" d="M4 29h17v7H4zM27 29h17v7H27z"/><path class="t" d="m19 26-4-4M29 26l4-4M20 40l-3 4M28 40l3 4"/></svg><span>Waterjet and laser cutting</span></li>
-    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2v5"/><path class="f" d="M15 7h18v8l-6 7h-6l-6-7z"/><path d="M15 15h18"/><rect class="f" x="10" y="26" width="17" height="5" rx="2.500"/><rect class="f" x="10" y="31" width="28" height="5" rx="2.500"/><rect class="f" x="10" y="36" width="28" height="5" rx="2.500"/><path d="M4 44.500h40"/></svg><span>FDM printing</span></li>
-    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2v6"/><path class="f" d="M12 8h24v5H12z"/><path d="M17 13v5l4 4v5h6v-5l4-4v-5"/><path d="M5 21v13h38V21"/><path class="f" stroke="none" d="M6 27h14v0h8v0h14v6H6z"/><path class="t" d="M5 26h16M27 26h16M14 45v-6M24 45v-6M34 45v-6M12 41l2-2 2 2M22 41l2-2 2 2M32 41l2-2 2 2"/></svg><span>SLA resin printing</span></li>
-    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="m29 13 9-9 6 6-9 9z"/><path d="m31 11-3 3 6 6 3-3M29 15 17 31l-1 3 3-1 14-14"/><path class="f" d="M8 41c4 0 4-7 8-7s4 7 8 7z"/><path d="M3 41h42"/><path class="t" d="M10 28c-3-3 3-5 0-9s3-5 0-9"/></svg><span>Soldering</span></li>
-    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M9 19h26v24H9z"/><path d="M9 25H3v5h6M35 25h6v5h-6M16 19v-4h12v4"/><path class="f" d="M20 10.500 40 6.500a2.500 2.500 0 0 1 1 5L24 15h-4z"/><circle cx="21.500" cy="12" r="1"/><path class="t" d="M14 34h16M14 38h10"/><path d="M8 13a14 14 0 0 1 7-9M10.500 3.500 15 4l-1 4.500"/></svg><span>Motor and servo control</span></li>
-    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M4 8h40v32H4z"/><path d="M4 16h40M4 32h40M18 16v16M31 16v16"/><path class="t" d="M9 8v8M14 8v8M19 8v8M24 8v8M29 8v8M34 8v8M39 8v8M9 32v8M14 32v8M19 32v8M24 32v8M29 32v8M34 32v8M39 32v8M8 21h6M8 26h6M35 21h5M35 26h5"/><path d="m22 24 2 2 4-4"/></svg><span>PLC</span></li>
-    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M14 22h20v20H14z"/><path d="M8 27h6M8 32h6M8 37h6M34 27h6M34 32h6M34 37h6"/><circle cx="24" cy="32" r="4"/><path d="M18.500 16a8 8 0 0 1 11 0"/><path class="t" d="M14.500 11.500a14 14 0 0 1 19 0M10.500 7a20 20 0 0 1 27 0"/></svg><span>Sensor integration</span></li>
-    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M10 3h28v42H10z"/><path d="M17.500 36V9h3.200v22h3.300V9h3.300v22h3.200V9"/><path d="M30.500 9v27"/><path class="k" d="M15.500 36h6v5h-6zM28 36h6v5h-6z"/><path class="t" d="M4 20v-9M2 13l2-2 2 2M4 28v9M2 35l2 2 2-2M44 20v-9M42 13l2-2 2 2M44 28v9M42 35l2 2 2-2"/></svg><span>Strain gauges</span></li>
-    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M2 6c8 0 9 7 16 7h12c7 0 8-5 16-5v32c-8 0-9-5-16-5H18c-7 0-8 7-16 7z"/><path d="M17 23c2-4 9-3 15 3-6 1-15 1-15-3zM25 26v9"/><path class="t" d="M4 17h8M4 24h8M4 31h8M10 15l2 2-2 2M10 22l2 2-2 2M10 29l2 2-2 2M37 19h7M37 29h7"/></svg><span>Wind tunnel testing</span></li>
-    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M4 5h40v30H4z"/><path d="M8 20c3-12 7-12 10 0s7 12 10 0 7-12 11-2"/><g class="k"><circle cx="13" cy="11" r="1.800"/><circle cx="18" cy="20" r="1.800"/><circle cx="23" cy="29" r="1.800"/><circle cx="28" cy="20" r="1.800"/><circle cx="33.500" cy="11.300" r="1.800"/></g><path d="M24 35v8M14 43h20"/></svg><span>Data acquisition</span></li>
-  </ul></div></div>
+  <div class="logos" role="region" aria-label="Software and skills">
+    <div class="lrow"><div class="ltrack"><ul>
+      <li><svg viewBox="38.59 129.00 240.82 233.99" aria-hidden="true"><g transform="translate(0.000000,600.000000) scale(0.100000,-0.100000)" class="lp" stroke="none"> <path class="lp" d="M959 3585 c-164 -24 -289 -64 -289 -94 0 -24 42 -29 280 -34 477 -12 583 -66 509 -261 -73 -198 -305 -414 -604 -564 -245 -122 -235 -65 91 503 111 194 73 260 -58 103 -138 -165 -527 -833 -500 -860 50 -50 602 168 858 339 333 221 558 578 460 728 -77 118 -437 185 -747 140z"/> </g> <g transform="translate(0.000000,600.000000) scale(0.100000,-0.100000)" fill="#DF9F38" stroke="none"> <path fill="#DF9F38" d="M2225 3909 c-189 -24 -324 -99 -345 -194 -20 -91 28 -179 222 -407 333 -389 361 -460 196 -502 -85 -22 -422 -45 -658 -46 -219 -1 -138 -69 126 -106 359 -51 684 -12 806 95 127 111 83 227 -242 631 -218 271 -240 311 -187 344 58 38 235 61 486 65 146 2 178 10 161 40 -30 57 -367 104 -565 80z"/> </g> <g transform="translate(0.000000,600.000000) scale(0.100000,-0.100000)" fill="#C9222F" stroke="none"> <path fill="#C9222F" d="M1415 4690 c-279 -50 -277 -106 4 -109 280 -3 443 -32 495 -89 89 -100 -136 -386 -565 -717 -88 -68 -60 -69 87 -5 530 231 866 657 661 837 -104 91 -423 130 -682 83z"/> </g></svg><span>SolidWorks</span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M7 6h11v23h23v12H7z"/><path class="t" d="M7 18h11M7 29h11v12M30 29v12M7 6l11 12M7 18l11 11M7 29l11 12M18 29l12 12M30 29l11 12"/><path d="M36 7v16M31.500 18.500 36 23l4.500-4.500"/></svg><span>FEA</span></li>
+      <li><img src="images/skills/arduino.svg" alt="" width="40" height="40"><span>Arduino</span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M15 3h18v7l-4 5H19l-4-5z"/><path d="M15 10h18M20 15v17h8V15"/><path class="t" d="m20 23 8-5M20 29l8-5M22.500 32l5.500-3.300"/><path class="f" d="M4 27h11v10h18V27h11v17H4z"/></svg><span>CNC<small>in training</small></span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M2 15h44v18H2z"/><path d="M16 15v18M34 15v18"/><circle cx="9" cy="24" r="3.200"/><path class="t" d="M9 18.500v11M3.500 24h11"/><text x="25" y="27.600">0.1</text><text x="40" y="27.600">A</text></svg><span>GD&amp;T</span></li>
+      <li><img src="images/skills/fusion.svg" alt="" width="40" height="40"><span>Fusion<small>CAM</small></span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="m29 13 9-9 6 6-9 9z"/><path d="m31 11-3 3 6 6 3-3M29 15 17 31l-1 3 3-1 14-14"/><path class="f" d="M8 41c4 0 4-7 8-7s4 7 8 7z"/><path d="M3 41h42"/><path class="t" d="M10 28c-3-3 3-5 0-9s3-5 0-9"/></svg><span>Soldering</span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M3 8h7v32H3z"/><path d="M10 24c8-15 13-15 18 0s10 14 17 3"/><path class="t" d="M10 24c8 15 13 15 18 0s10-14 17-3M10 24h35" stroke-dasharray="3 2.500"/><circle class="k" cx="28" cy="24" r="1.600"/></svg><span>Modal analysis</span></li>
+      <li><img src="images/skills/python.svg" alt="" width="40" height="40"><span>Python</span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M17 3h14v9l-4 7h-6l-4-7z"/><path d="M17 12h14M24 19v25"/><path class="f" d="M4 29h17v7H4zM27 29h17v7H27z"/><path class="t" d="m19 26-4-4M29 26l4-4M20 40l-3 4M28 40l3 4"/></svg><span>Waterjet and laser cutting</span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M10 3h28v42H10z"/><path d="M17.500 36V9h3.200v22h3.300V9h3.300v22h3.200V9"/><path d="M30.500 9v27"/><path class="k" d="M15.500 36h6v5h-6zM28 36h6v5h-6z"/><path class="t" d="M4 20v-9M2 13l2-2 2 2M4 28v9M2 35l2 2 2-2M44 20v-9M42 13l2-2 2 2M44 28v9M42 35l2 2 2-2"/></svg><span>Strain gauges</span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="15.500"/><circle cx="24" cy="24" r="8.500"/><circle cx="24" cy="24" r="5"/><circle cx="36.0" cy="24.0" r="2.600"/><circle cx="32.5" cy="32.5" r="2.600"/><circle cx="24.0" cy="36.0" r="2.600"/><circle cx="15.5" cy="32.5" r="2.600"/><circle cx="12.0" cy="24.0" r="2.600"/><circle cx="15.5" cy="15.5" r="2.600"/><circle cx="24.0" cy="12.0" r="2.600"/><circle cx="32.5" cy="15.5" r="2.600"/></svg><span>Bearing design</span></li>
+    </ul></div></div>
+    <div class="lrow"><div class="ltrack"><ul>
+      <li><svg viewBox="0 0 128 128" aria-hidden="true"><path fill="#ffb71b" d="M46.883 8.313 0 119.679h32.013L77.153 8.313z"/><path class="lk" d="M82.593 11.824 67.42 49.262l28.545 70.425H128z"/></svg><span>Ansys</span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M28.7 17.1L32.4 17.7L32.4 20.3L28.7 20.9L28.0 23.5L30.8 26.0L29.4 28.2L25.9 26.7L23.9 28.4L24.9 32.1L22.5 33.1L20.5 30.0L17.8 30.4L16.6 34.0L14.1 33.6L14.0 29.9L11.6 28.7L8.7 31.1L6.7 29.5L8.7 26.3L7.2 24.0L3.5 24.4L2.8 22.0L6.2 20.4L6.2 17.6L2.8 16.0L3.5 13.6L7.2 14.0L8.7 11.7L6.7 8.5L8.7 6.9L11.6 9.3L14.0 8.1L14.1 4.4L16.6 4.0L17.8 7.6L20.5 8.0L22.5 4.9L24.9 5.9L23.9 9.6L25.9 11.3L29.4 9.8L30.8 12.0L28.0 14.5Z"/><circle cx="17.5" cy="19" r="4.500"/><path class="f" d="M29.9 32.0L27.4 29.4L29.2 27.3L32.2 29.3L34.6 28.2L35.1 24.7L37.9 24.7L38.2 28.3L40.5 29.5L43.6 27.7L45.3 29.9L42.7 32.4L43.2 34.9L46.5 36.2L45.8 38.9L42.3 38.4L40.6 40.4L41.7 43.8L39.1 45.0L37.3 41.9L34.7 41.8L32.7 44.8L30.2 43.5L31.5 40.2L29.9 38.1L26.4 38.4L25.8 35.7L29.2 34.6Z"/><circle cx="36.2" cy="35" r="2.600"/></svg><span>Gear design</span></li>
+      <li><img src="images/skills/espressif.svg" alt="" width="40" height="40"><span>ESP32</span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2v5"/><path class="f" d="M15 7h18v8l-6 7h-6l-6-7z"/><path d="M15 15h18"/><rect class="f" x="10" y="26" width="17" height="5" rx="2.500"/><rect class="f" x="10" y="31" width="28" height="5" rx="2.500"/><rect class="f" x="10" y="36" width="28" height="5" rx="2.500"/><path d="M4 44.500h40"/></svg><span>FDM printing<small>CF-nylon, PETG, TPU</small></span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M14 22h20v20H14z"/><path d="M8 27h6M8 32h6M8 37h6M34 27h6M34 32h6M34 37h6"/><circle cx="24" cy="32" r="4"/><path d="M18.500 16a8 8 0 0 1 11 0"/><path class="t" d="M14.500 11.500a14 14 0 0 1 19 0M10.500 7a20 20 0 0 1 27 0"/></svg><span>Sensor integration<small>IMU, IR, ultrasonic</small></span></li>
+      <li><img src="images/skills/cplusplus.svg" alt="" width="40" height="40"><span>C / C++</span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M4 7h40v34H4z"/><path d="M26 41v-9h18M35 32v9"/><circle cx="17" cy="21" r="7.500"/><circle cx="17" cy="21" r="2.500"/><path class="t" d="M17 10.500v21M6.500 21h21M33 13.500h7M33 18h7M33 22.500h5"/></svg><span>Engineering drawings</span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M4 8h40v32H4z"/><path d="M4 16h40M4 32h40M18 16v16M31 16v16"/><path class="t" d="M9 8v8M14 8v8M19 8v8M24 8v8M29 8v8M34 8v8M39 8v8M9 32v8M14 32v8M19 32v8M24 32v8M29 32v8M34 32v8M39 32v8M8 21h6M8 26h6M35 21h5M35 26h5"/><path d="m22 24 2 2 4-4"/></svg><span>PLC</span></li>
+      <li><img src="images/skills/excel.svg" alt="" width="40" height="40"><span>Excel</span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M2 6c8 0 9 7 16 7h12c7 0 8-5 16-5v32c-8 0-9-5-16-5H18c-7 0-8 7-16 7z"/><path d="M17 23c2-4 9-3 15 3-6 1-15 1-15-3zM25 26v9"/><path class="t" d="M4 17h8M4 24h8M4 31h8M10 15l2 2-2 2M10 22l2 2-2 2M10 29l2 2-2 2M37 19h7M37 29h7"/></svg><span>Wind tunnel testing</span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M16 3h16v7H16zM21 10h6v10h-6z"/><path class="t" d="M21 13.500h6M21 17h6M24 22v4M22 24.500l2 2 2-2"/><path class="f" d="M5 30h15v7h8v-7h15v13H5z"/><path class="t" d="M9 5v10M6.500 12.500 9 15l2.500-2.500M39 5v10M36.500 12.500 39 15l2.500-2.500"/></svg><span>DFM / DFA</span></li>
+    </ul></div></div>
+    <div class="lrow"><div class="ltrack"><ul>
+      <li><svg viewBox="380.1 179.5 258.9 298.6" aria-hidden="true"><g> </g> <polygon fill="#40aa1d" points="558.7 208.2 508.9 179.5 380.1 253.9 380.1 320.5 431.2 350.8 431.2 282 558.7 208.2"/> <polygon fill="#40aa1d" points="380.1 342.4 380.1 403.4 509.6 478.1 566.3 445.5 566.3 382.9 508.9 420.3 380.1 342.4"/> <polygon fill="#40aa1d" points="585.5 285.3 525.3 250.6 578.5 219.7 639 254.3 639 403.4 585.4 434.3 585.5 285.3"/> <polygon class="lg" points="528.6 274.2 506.8 261.6 450.2 294.3 450.2 323.5 472.5 336.7 472.5 306.7 528.6 274.2"/> <polygon class="lg" points="450.2 335.3 450.2 362 508.9 397.3 533.1 382.4 533.1 355.6 508.9 371 450.2 335.3"/> <polygon class="lg" points="542.8 309.7 516 294.2 539.5 280.5 566.3 295.9 566.3 361.4 542.8 376.2 542.8 309.7"/></svg><span>Onshape</span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M9 25c2-7 14-9 32 3-13 3-31 4-32-3z"/><path d="M3 17c9 0 11-7 21-6s13 6 21 6"/><path class="t" d="M3 9c9 0 12-4 21-4s13 3 21 3M3 35c12 3 27 2 42 0M3 42c13 2 28 1 42 0"/></svg><span>CFD<small>XFLR5, STAR-CCM+, Flow Sim</small></span></li>
+      <li><img src="images/skills/bambu.svg" alt="" width="40" height="40"><span>Bambu Lab</span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M4 5h9v30H4z"/><path class="f" d="M13 9h6v6h-6zM13 25h6v6h-6z"/><path d="M13 15h16v10H13M29 17h14v6H29"/><path class="t" d="M2 20h44"/><path class="f" d="m32 27 6 4v13h-8V31z"/></svg><span>Lathe<small>in training</small></span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M9 19h26v24H9z"/><path d="M9 25H3v5h6M35 25h6v5h-6M16 19v-4h12v4"/><path class="f" d="M20 10.500 40 6.500a2.500 2.500 0 0 1 1 5L24 15h-4z"/><circle cx="21.500" cy="12" r="1"/><path class="t" d="M14 34h16M14 38h10"/><path d="M8 13a14 14 0 0 1 7-9M10.500 3.500 15 4l-1 4.500"/></svg><span>Motor and servo control<small>PWM</small></span></li>
+      <li><img src="images/skills/opencv.svg" alt="" width="40" height="40"><span>OpenCV</span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2v6"/><path class="f" d="M12 8h24v5H12z"/><path d="M17 13v5l4 4v5h6v-5l4-4v-5"/><path d="M5 21v13h38V21"/><path class="f" stroke="none" d="M6 27h14v0h8v0h14v6H6z"/><path class="t" d="M5 26h16M27 26h16M14 45v-6M24 45v-6M34 45v-6M12 41l2-2 2 2M22 41l2-2 2 2M32 41l2-2 2 2"/></svg><span>SLA resin printing</span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M4 5h40v30H4z"/><path d="M8 20c3-12 7-12 10 0s7 12 10 0 7-12 11-2"/><g class="k"><circle cx="13" cy="11" r="1.800"/><circle cx="18" cy="20" r="1.800"/><circle cx="23" cy="29" r="1.800"/><circle cx="28" cy="20" r="1.800"/><circle cx="33.500" cy="11.300" r="1.800"/></g><path d="M24 35v8M14 43h20"/></svg><span>Data acquisition</span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="m20 5 14 8v16l-14 8-14-8V13z"/><path d="m6 13 14 8 14-8M20 21v16"/><path class="t" d="M41 13v16M38 13h6M38 29h6M39.300 15.500 41 13l1.700 2.500M39.300 26.500 41 29l1.700-2.500"/></svg><span>Parametric CAD</span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M3 13h17v22H3z"/><path d="M8 13V9h7v4"/><path class="k" d="m13 16-6 9h4l-1 7 6-9h-4z" stroke-width="1"/><path d="M20 24h9M29 9v30M29 9h6M29 24h6M29 39h6"/><path class="f" d="M35 5h9v8h-9zM35 20h9v8h-9zM35 35h9v8h-9z"/></svg><span>Power distribution</span></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M4 37h40v7H4zM4 15h8v22H4zM36 15h8v22h-8z"/><path class="f" d="M20 19h11v14H20z"/><path d="M12 26h8M36 26h-5M16 22v8M24 33v4M28 33v4"/><path class="t" d="M25.500 4v11M23 12.500l2.500 2.500 2.500-2.500"/></svg><span>Test fixture design</span></li>
+    </ul></div></div>
+  </div>
   <script>
-  (function(){var box=document.querySelector('.logos'),tr=box.firstElementChild,ul=tr.firstElementChild,b=document.querySelectorAll('.lnav button');
-  var x=0,to=null,last=0,w=0,hover=false,seen=true,drag=null,off=matchMedia('(prefers-reduced-motion:reduce)').matches,SPEED=45;
+  (function(){var box=document.querySelector('.logos'),b=document.querySelectorAll('.lnav button'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var off=still,hover=false,seen=true,last=0,SPEED=innerWidth>700?95:75;
+  var rows=[].map.call(box.children,function(el,i){return {el:el,tr:el.firstElementChild,ul:el.querySelector('ul'),dir:i%2?-1:1,x:0,to:null,w:0,drag:null}});
   // copies of the row fill the gap when the first one slides off
-  function fit(){w=ul.getBoundingClientRect().width;if(!w)return;while(tr.children.length<Math.ceil(box.clientWidth/w)+1){var c=ul.cloneNode(true);c.setAttribute('aria-hidden','true');tr.appendChild(c)}}
-  function draw(){if(w)tr.style.transform='translate3d('+-(((x%w)+w)%w)+'px,0,0)'}
+  function fit(r){r.w=r.ul.getBoundingClientRect().width;if(!r.w)return;while(r.tr.children.length<Math.ceil(box.clientWidth/r.w)+1){var c=r.ul.cloneNode(true);c.setAttribute('aria-hidden','true');r.tr.appendChild(c)}}
+  function draw(r){if(r.w)r.tr.style.transform='translate3d('+-(((r.x%r.w)+r.w)%r.w)+'px,0,0)'}
+  function refit(){rows.forEach(function(r){fit(r);draw(r)})}
   function label(){b[1].classList.toggle('off',off);b[1].setAttribute('aria-label',off?'Play the moving skills':'Pause the moving skills')}
   function tick(t){var d=Math.min(t-last,50)/1000;last=t;
-    if(to!==null){var g=to-x;if(Math.abs(g)<.5){x=to;to=null}else x+=g*Math.min(1,d*9);draw()}
-    else if(!off&&!hover&&!drag&&seen&&w){x+=SPEED*d;draw()}
+    rows.forEach(function(r){
+      if(r.to!==null){var g=r.to-r.x;if(Math.abs(g)<.5){r.x=r.to;r.to=null}else r.x+=g*Math.min(1,d*9);draw(r)}
+      else if(!off&&!hover&&!r.drag&&seen&&r.w){r.x+=r.dir*SPEED*d;draw(r)}});
     requestAnimationFrame(tick)}
-  function step(s){var c=ul.children[0].offsetWidth,n=Math.max(1,Math.floor(box.clientWidth/c)-1);to=Math.round((to===null?x:to)/c+s*n)*c}
-  box.classList.add('js');fit();addEventListener('resize',function(){fit();draw()});addEventListener('hashchange',function(){setTimeout(function(){fit();draw()},0)});
-  b[0].onclick=function(){step(-1)};b[2].onclick=function(){step(1)};b[1].onclick=function(){off=!off;to=null;label()};
+  function step(s){rows.forEach(function(r){r.to=(r.to===null?r.x:r.to)+s*r.dir*box.clientWidth*.6})}
+  box.classList.add('js');refit();addEventListener('resize',refit);addEventListener('hashchange',function(){setTimeout(refit,0)});if(document.fonts)document.fonts.ready.then(refit);
+  b[0].onclick=function(){step(-1)};b[2].onclick=function(){step(1)};b[1].onclick=function(){off=!off;rows.forEach(function(r){r.to=null});label()};
   box.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hover=true});box.addEventListener('pointerleave',function(){hover=false});
-  box.addEventListener('pointerdown',function(e){if(e.button)return;to=null;drag={p:e.clientX,x:x,v:0,q:e.clientX,t:e.timeStamp};box.setPointerCapture(e.pointerId);box.classList.add('drag')});
-  box.addEventListener('pointermove',function(e){if(!drag)return;x=drag.x+drag.p-e.clientX;var dt=e.timeStamp-drag.t;if(dt>0){drag.v=(drag.q-e.clientX)/dt;drag.q=e.clientX;drag.t=e.timeStamp}draw()});
-  function end(e){if(!drag)return;if(e.type==='pointerup'&&e.timeStamp-drag.t<80)to=x+drag.v*220;drag=null;box.classList.remove('drag')}
-  box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
+  rows.forEach(function(r){var el=r.el;
+    el.addEventListener('pointerdown',function(e){if(e.button)return;r.to=null;r.drag={p:e.clientX,x:r.x,v:0,q:e.clientX,t:e.timeStamp};el.setPointerCapture(e.pointerId);el.classList.add('drag')});
+    el.addEventListener('pointermove',function(e){var g=r.drag;if(!g)return;r.x=g.x+g.p-e.clientX;var dt=e.timeStamp-g.t;if(dt>0){g.v=(g.q-e.clientX)/dt;g.q=e.clientX;g.t=e.timeStamp}draw(r)});
+    function end(e){if(!r.drag)return;if(e.type==='pointerup'&&e.timeStamp-r.drag.t<80)r.to=r.x+r.drag.v*220;r.drag=null;el.classList.remove('drag')}
+    el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)});
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(box);
   label();requestAnimationFrame(function(t){last=t;tick(t)})})();
   </script>
-  <p class="swipehint">Swipe for more →</p>
-  <div class="skills swipe">
-    <div><h3>Mechanical design</h3><p class="tags" style="margin-top:8px">SolidWorks, Onshape, Parametric CAD, GD&amp;T, FEA, Modal analysis, CFD (XFLR5, STAR-CCM+, Flow Sim), Gear and bearing design, Engineering drawings, DFM / DFA</p></div>
-    <div><h3>Electrical and controls</h3><p class="tags" style="margin-top:8px">ESP32 / Arduino, C / C++, Python, PLC, PWM motor and servo control, Sensor integration (IMU, IR, Ultrasonic), Power distribution, Soldering, Data acquisition</p></div>
-    <div><h3>Manufacturing and testing</h3><p class="tags" style="margin-top:8px">FDM (CF-nylon, PETG, TPU), SLA resin, Fusion CAM, CNC and lathe (in training), Waterjet and laser cutting, Wind tunnel testing, Strain gauges, Test fixture design, OpenCV</p></div>
-  </div>
   <div class="chead"><h3 class="minorh" id="courses">Relevant courses and training</h3><div class="cnav"><button type="button" aria-label="Previous courses">&#8249;</button><button type="button" aria-label="More courses">&#8250;</button></div></div>
   <div class="courses">
     <button type="button" class="course" aria-expanded="false"><span class="ctop"><b>MECH 325</b><i>Fall 2026</i></span><span class="cname">Machine Design</span><span class="cswap"><span class="cshort">Gears, bearings, shafts, hydraulics and more.</span><span class="clong">Gears, flexible drives, pneumatics, hydraulics, bearings, shafts, fasteners and linear drives.</span></span></button>
