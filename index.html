@@ -64,7 +64,11 @@ nav.links a:hover{color:var(--ink);background:var(--steel)}
 .hero .lede{text-wrap:balance}.hend{display:flex;flex-wrap:wrap;align-items:center;gap:0 32px}.hend .off-h{margin-top:24px}
 #top{padding-block:clamp(28px,4.5vw,64px)}@media (max-width:900px){.hero .sheet{aspect-ratio:8/5!important}.hend .cta{width:100%}.hend .off-h{margin-top:12px}}
 .htools{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:12px 16px;margin:20px 0 0;padding:0;list-style:none}.htools li{display:flex;align-items:center;gap:9px;min-height:32px;font-size:15px;font-weight:600;white-space:nowrap}.htools :is(img,svg){flex:none;width:32px;height:32px;object-fit:contain}
-@media (max-width:1240px){.htools{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:28px}}@media (max-width:380px){.htools{grid-template-columns:repeat(2,auto)}}@media (max-width:700px){.htools{column-gap:16px}}
+@media (max-width:1240px){.htools{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:28px}}
+/* phones: sized to still fit when the phone's text is set larger */
+@media (max-width:700px){.htools{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}.htools li{white-space:normal;line-height:1.25}
+.hero .spec div{grid-template-columns:minmax(0,1fr);padding:9px 12px 10px}.hero .spec dt{padding:0;border:0;font-size:13px}.hero .spec dd{padding:0}
+#cards .cskills{gap:10px 8px;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}#cards .cskills li{gap:7px;font-size:13.5px}#cards .cskills :is(img,svg){width:22px;height:22px}#cards .cskills li,.smain span{min-width:0;overflow-wrap:break-word}}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 .sheet{overflow:hidden;background:var(--panel);border-radius:4px;position:relative;aspect-ratio:1/1;max-height:560px;width:100%}
 /* interests line in the intro: one at a time, rolling up. Rolls on every screen, also when the computer has animation effects turned off. Without script it is a plain list */
@@ -223,7 +227,7 @@ body.detail #home{display:none}body.detail #detail{display:block}
  header.top .btn.solid{min-height:38px;padding:6px 14px;font-size:14px}
  nav.links{order:3;width:calc(100% + 36px);margin:6px -18px 0;display:flex!important;flex-direction:row;flex-wrap:nowrap!important;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 18px 8px;-webkit-overflow-scrolling:touch}
  nav.links::-webkit-scrollbar{display:none}
- nav.links a{flex:1 0 auto;text-align:center;padding:7px 6px;font-size:14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+ nav.links a{flex:1 0 auto;text-align:center;padding:8px 4px;font-size:13px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
  html{scroll-padding-top:104px}
  /* hero */
  .hero{gap:22px}
@@ -359,7 +363,7 @@ body.detail #home{display:none}body.detail #detail{display:block}
 .ana{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:12px 0}.ana div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}.ana dt{font-weight:600}.ana dd{margin:0}.ans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px;margin-top:12px}
 @media (max-width:900px){.an{gap:26px}.anc{grid-template-columns:minmax(0,1fr);gap:30px}.anp,.anc>section:first-child .anp{gap:8px}.anc>section:first-child .anp{grid-template-columns:minmax(0,1fr)}.anc>section:first-child dd,.anc dd{font-size:19px}.ana{grid-template-columns:minmax(0,1fr)}.ana div{grid-template-columns:104px minmax(0,1fr)}.ans{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}}
 .pmdl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px;margin:0 0 24px}.pmdl dt{font-weight:600}.pmdl dd{margin:3px 0 0;color:var(--mute);font-size:15px;line-height:1.5}#dbody .an .pmdl{margin:12px 0 0}.pmrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:32px;align-items:start}.pmrow .pmdl{grid-template-columns:minmax(0,1fr);gap:14px;margin:0}#dbody .pmfig .mf img{max-height:none}@media (max-width:700px){.pmdl{grid-template-columns:minmax(0,1fr);gap:12px}.pmrow{grid-template-columns:minmax(0,1fr);gap:20px}}
-.dside{min-width:0}.psk{margin-top:20px}.psk h2{margin:0 0 8px;font-size:15px;line-height:1.3;font-weight:600;letter-spacing:0}.psk .sg{grid-template-columns:minmax(0,1fr)}.psk .smain{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 8px 0!important}.psk .smain button{min-height:52px;padding:6px 10px;gap:11px;font-size:15px}.psk .smain :is(img,svg){width:32px;height:32px}.psk .smore{padding:0 8px 10px!important}@media (max-width:700px){.psk .logos{margin:0;border:1px solid var(--ink);border-radius:4px}}
+.dside{min-width:0}.psk{margin-top:20px}.psk h2{margin:0 0 8px;font-size:15px;line-height:1.3;font-weight:600;letter-spacing:0}.psk .sg{grid-template-columns:minmax(0,1fr)}.psk .smain{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 8px 0!important}.psk .smain button{min-height:52px;padding:6px 10px;gap:11px;font-size:15px}.psk .smain :is(img,svg){width:32px;height:32px}.psk .smore{padding:0 8px 10px!important}@media (max-width:700px){.psk .smain{padding:8px 4px 0!important}.psk .smain button{padding:6px 8px;gap:9px}.psk .smain :is(img,svg){width:28px;height:28px}.psk .logos{margin:0;border:1px solid var(--ink);border-radius:4px}}
 .v3d .v3dl{margin:10px 0 0;font-size:14px}
 .facts{margin:0 0 40px}.facts h2{margin:0;font-size:20px;line-height:1.3}.facts .kpis{grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 6px}.facts table{width:100%;border-collapse:collapse;font-size:14px;border:1px solid var(--ink);background:var(--panel)}.facts :is(th,td){padding:7px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}.facts th{font-weight:600}.facts :is(th,td):last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:700px){.facts .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.facts table{font-size:12.5px}.facts :is(th,td){padding:7px 6px;overflow-wrap:anywhere}}
