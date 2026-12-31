@@ -63,7 +63,7 @@ nav.links a:hover{color:var(--ink);background:var(--steel)}
 .hero p.lede{margin:20px 0 0}.hero .seek{font-weight:500;margin:16px 0 0}.hero .spec{margin:32px 0 0}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 .sheet{overflow:hidden;background:var(--panel);border-radius:4px;position:relative;aspect-ratio:1/1;max-height:560px;width:100%}
-/* interests line in the intro: one at a time, rolling up. Without script or with reduced motion it is a plain list */
+/* interests line in the intro: one at a time, rolling up. Rolls on every screen, also when the computer has animation effects turned off. Without script it is a plain list */
 .off-h{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin:20px 0 0}.off-h>span{color:var(--mute)}
 .off-h ul{display:flex;flex-wrap:wrap;gap:0 18px;margin:0;padding:0;list-style:none}
 .off-h li{display:flex;align-items:center;gap:10px;height:44px;font-weight:600;white-space:nowrap}
@@ -395,9 +395,9 @@ body.detail #home{display:none}body.detail #detail{display:block}
     <script>
     /* to add an interest, add an <li> above; nothing here changes */
     (function(){var b=document.querySelector('#interests>div'),u=b.firstElementChild,n=u.children.length,i=0,hold=false;
-    if(n<2||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    if(n<2)return;
     var c=u.firstElementChild.cloneNode(true);c.setAttribute('aria-hidden','true');u.appendChild(c);b.className='roll';
-    function put(k,t){u.style.transition=t?'transform .45s cubic-bezier(.3,.9,.3,1)':'none';u.style.transform='translateY('+(-44*k)+'px)'}
+    function put(k,t){u.style.setProperty('transition',t?'transform .45s cubic-bezier(.3,.9,.3,1)':'none','important');u.style.transform='translateY('+(-44*k)+'px)'}
     b.onmouseenter=function(){hold=true};b.onmouseleave=function(){hold=false};
     setInterval(function(){if(hold||document.hidden)return;
       if(i==n){i=0;put(0,false);u.getBoundingClientRect()}
